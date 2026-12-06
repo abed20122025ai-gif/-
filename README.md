@@ -1,1 +1,2166 @@
-# -
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAM — منصة الألعاب العربية</title>
+<meta name="description" content="AAM — منصة ألعاب عربية حديثة. اكتشف ألعابًا حقيقية قابلة للعب، مصنفة ومنظمة، بتجربة سريعة وأنيقة.">
+<link rel="canonical" href="https://aaam.games/">
+<meta property="og:title" content="AAM — منصة الألعاب العربية">
+<meta property="og:description" content="اكتشف والعب ألعابًا حقيقية بتراخيص واضحة على منصة AAM.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cdn.phototourl.com/member/2026-09-25-dd3399a2-a9d2-41cb-b0d8-dcd2b212f985.png">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="https://cdn.phototourl.com/member/2026-09-25-dd3399a2-a9d2-41cb-b0d8-dcd2b212f985.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.madkidgames.com" crossorigin>
+<link rel="preconnect" href="https://www.rocketgames.io" crossorigin>
+<link rel="dns-prefetch" href="https://www.rocketgames.io">
+<link rel="preconnect" href="https://img.rocketgames.io" crossorigin>
+<link rel="prefetch" href="https://www.madkidgames.com/full/subway-surfers">
+<link rel="prefetch" href="https://www.madkidgames.com/full/angry-birds-2">
+<link rel="prefetch" href="https://www.madkidgames.com/full/johnny-trigger-action-shooter">
+<link rel="prefetch" href="https://www.madkidgames.com/full/brain-on-dot-physics">
+<link rel="prefetch" href="https://www.madkidgames.com/full/pixel-path">
+<link rel="prefetch" href="https://www.madkidgames.com/full/plants-vs-zombies">
+<link rel="prefetch" href="https://www.rocketgames.io/embed/going-balls">
+<link rel="prefetch" href="https://www.rocketgames.io/embed/fallzone-io">
+<link rel="dns-prefetch" href="https://www.madkidgames.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AAM","url":"https://aaam.games/","inLanguage":"ar"}
+</script>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg-0:#0a0d13; --bg-1:#0e1220; --bg-2:#121828;
+  --surface:#151c2c; --surface-2:#1a2234; --surface-3:#202a40;
+  --border:rgba(255,255,255,.07); --border-2:rgba(255,255,255,.12);
+  --accent:#7c5cff; --accent-hover:#9178ff; --accent-active:#6548e0;
+  --accent-soft:rgba(124,92,255,.14);
+  --text-1:#f2f5fa; --text-2:#aab4c8; --text-3:#6b7690;
+  --success:#2ecc71; --warning:#f5a623; --danger:#ef5350;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--sp-10:40px;
+  --shadow-1:0 2px 10px rgba(0,0,0,.25);
+  --shadow-2:0 10px 30px rgba(0,0,0,.35);
+  --shadow-3:0 24px 60px rgba(0,0,0,.55);
+  --t-fast:150ms cubic-bezier(.2,.7,.3,1);
+  --t-med:240ms cubic-bezier(.2,.7,.3,1);
+  --header-h:60px; --sidebar-w:250px;
+  --font:'Tajawal',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font); background:var(--bg-0); color:var(--text-1);
+  min-height:100vh; overflow-x:hidden; line-height:1.6;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(124,92,255,.09), transparent 60%),
+    radial-gradient(700px 400px at 0% 110%, rgba(46,204,113,.05), transparent 60%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font);cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:var(--font);color:var(--text-1)}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#2a3450;border-radius:8px;border:2px solid var(--bg-0)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============ APP SHELL ============ */
+.shell{display:flex;flex-direction:column;min-height:100vh}
+.main-row{display:flex;flex:1;padding-top:var(--header-h)}
+.content{flex:1;min-width:0;padding:var(--sp-6) clamp(16px,3vw,40px) var(--sp-10);max-width:1720px;margin:0 auto;width:100%}
+@media(max-width:900px){.content{padding:var(--sp-4) 14px 90px}}
+
+/* ============ HEADER ============ */
+.header{
+  position:fixed;inset-inline:0;top:0;height:var(--header-h);z-index:100;
+  display:flex;align-items:center;gap:var(--sp-4);padding:0 clamp(14px,2.5vw,28px);
+  background:rgba(12,15,24,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),#4a3aa8);
+  font-weight:900;font-size:12px;letter-spacing:.5px;color:#fff;
+  box-shadow:0 4px 14px rgba(124,92,255,.35);
+}
+.brand-name{font-weight:900;font-size:19px;letter-spacing:1px;white-space:nowrap}
+.brand-name em{font-style:normal;color:var(--accent)}
+.brand-logo{width:48px;height:48px;border-radius:10px;object-fit:cover;box-shadow:0 4px 14px rgba(124,92,255,.35);flex-shrink:0;background:var(--bg-1)}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  color:var(--text-2);transition:var(--t-fast);position:relative;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--text-1)}
+.icon-btn.active{color:var(--accent);background:var(--accent-soft)}
+.header-actions{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.menu-btn{display:none}
+@media(max-width:900px){.menu-btn{display:grid}}
+
+/* ---- Search ---- */
+.search-wrap{position:relative;flex:1;max-width:520px;margin-inline-start:var(--sp-2)}
+.search-box{
+  display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  transition:var(--t-fast);
+}
+.search-box:hover{border-color:var(--border-2)}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-box svg{flex-shrink:0;color:var(--text-3)}
+.search-box input{flex:1;background:none;border:none;outline:none;font-size:14.5px;min-width:0}
+.search-box input::placeholder{color:var(--text-3)}
+.search-drop{
+  position:absolute;top:calc(100% + 8px);inset-inline:0;z-index:120;
+  background:var(--surface-2);border:1px solid var(--border-2);border-radius:14px;
+  box-shadow:var(--shadow-3);overflow:hidden;display:none;
+}
+.search-drop.open{display:block;animation:dropIn var(--t-med)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.sd-item{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;transition:var(--t-fast)}
+.sd-item:hover,.sd-item.sel{background:var(--surface-3)}
+.sd-item img{width:44px;height:44px;border-radius:9px;object-fit:cover;flex-shrink:0}
+.sd-item .t{font-weight:700;font-size:14px}
+.sd-item .c{font-size:12px;color:var(--text-3)}
+.sd-empty{padding:18px;text-align:center;color:var(--text-3);font-size:14px}
+@media(max-width:560px){.search-wrap{position:static}.search-drop{position:fixed;top:var(--header-h);inset-inline:10px}}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;position:sticky;top:var(--header-h);
+  height:calc(100vh - var(--header-h));overflow-y:auto;overflow-x:hidden;
+  background:var(--bg-1);border-inline-end:1px solid var(--border);
+  padding:var(--sp-4) var(--sp-3) var(--sp-6);transition:width var(--t-med);
+  scrollbar-width:thin;
+}
+.side-label{font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:.8px;padding:14px 12px 6px;white-space:nowrap}
+.side-link{
+  display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;
+  color:var(--text-2);font-size:14.5px;font-weight:500;transition:var(--t-fast);
+  white-space:nowrap;position:relative;margin-bottom:2px;
+}
+.side-link svg{flex-shrink:0;width:20px;height:20px}
+.side-link:hover{background:var(--surface);color:var(--text-1)}
+.side-link:hover svg{color:var(--text-1)}
+.side-link.active{background:var(--accent-soft);color:#fff;font-weight:700}
+.side-link.active svg{color:var(--accent)}
+.side-link.active::before{
+  content:'';position:absolute;inset-inline-start:0;top:20%;bottom:20%;width:3px;
+  border-radius:3px;background:var(--accent);
+}
+.side-divider{height:1px;background:var(--border);margin:10px 8px}
+.sidebar.collapsed{width:76px}
+.sidebar.collapsed .side-label,.sidebar.collapsed .side-link span{opacity:0;width:0;overflow:hidden;pointer-events:none}
+.sidebar.collapsed .side-link{justify-content:center;padding:10px}
+.sidebar.collapsed .side-link.active::before{top:15%;bottom:15%}
+.collapse-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-top:14px;
+  border-radius:10px;color:var(--text-3);font-size:13px;font-weight:700;transition:var(--t-fast);
+}
+.collapse-btn:hover{background:var(--surface);color:var(--text-1)}
+.sidebar.collapsed .collapse-btn span{display:none}
+.sidebar.collapsed .collapse-btn{justify-content:center}
+/* Mobile drawer */
+@media(max-width:900px){
+  .sidebar{
+    position:fixed;top:0;bottom:0;inset-inline-start:auto;inset-inline-end:0;z-index:200;
+    height:100dvh;width:280px;transform:translateX(-105%);
+    border-inline-end:none;border-inline-start:1px solid var(--border);
+    transition:transform var(--t-med);padding-top:var(--sp-6);
+  }
+  .sidebar.open{transform:none;box-shadow:var(--shadow-3)}
+  .drawer-close{display:grid !important}
+}
+.drawer-close{display:none;width:38px;height:38px;margin:0 8px 8px auto}
+.backdrop{
+  position:fixed;inset:0;z-index:150;background:rgba(4,6,10,.65);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity var(--t-med);
+}
+.backdrop.show{opacity:1;pointer-events:auto}
+body.locked{overflow:hidden}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;
+  min-height:clamp(300px,38vw,430px);display:flex;align-items:flex-end;
+  border:1px solid var(--border);box-shadow:var(--shadow-2);margin-bottom:var(--sp-8);
+}
+.hero-bg{position:absolute;inset:0;z-index:-2;transition:opacity 600ms ease}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(6,8,14,.94) 8%,rgba(6,8,14,.55) 45%,rgba(6,8,14,.15) 75%);
+}
+.hero-body{padding:clamp(18px,3vw,36px);max-width:640px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  background:rgba(124,92,255,.22);border:1px solid rgba(124,92,255,.45);
+  color:#cfc4ff;padding:4px 12px;border-radius:99px;margin-bottom:12px;
+}
+.hero-title{font-size:clamp(26px,4vw,42px);font-weight:900;line-height:1.25;margin-bottom:8px}
+.hero-desc{color:var(--text-2);font-size:15px;max-width:520px;margin-bottom:18px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-dots{display:flex;gap:6px;padding:0 clamp(18px,3vw,36px) 18px}
+.hero-dots button{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);transition:var(--t-fast)}
+.hero-dots button.on{background:var(--accent);width:34px}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:12px;font-weight:800;font-size:14.5px;
+  transition:var(--t-fast);border:1px solid transparent;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(124,92,255,.35)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface-2);border-color:var(--border-2);color:var(--text-1)}
+.btn-secondary:hover{background:var(--surface-3);border-color:rgba(255,255,255,.2)}
+.btn-ghost{color:var(--text-2);padding:8px 14px}
+.btn-ghost:hover{color:var(--text-1);background:var(--surface)}
+.btn-danger{background:rgba(239,83,80,.14);color:#ff8a80;border-color:rgba(239,83,80,.3)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.view-all{font-size:13.5px;font-weight:700;color:var(--text-3);display:inline-flex;align-items:center;gap:5px;transition:var(--t-fast)}
+.view-all:hover{color:var(--accent)}
+
+/* ============ SECTIONS ============ */
+.section{margin-bottom:var(--sp-8)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:var(--sp-4)}
+.section-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.section-title svg{color:var(--accent)}
+.section-sub{font-size:13px;color:var(--text-3);font-weight:400}
+
+/* ============ GAME CARD ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:var(--sp-4)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;transition:transform var(--t-med),box-shadow var(--t-med),border-color var(--t-fast);
+  cursor:pointer;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--border-2)}
+.card-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2)}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-med)}
+.card:hover .card-thumb img{transform:scale(1.05)}
+.card-overlay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(to top,rgba(5,7,12,.65),rgba(5,7,12,.1));
+  opacity:0;transition:var(--t-med);
+}
+.card:hover .card-overlay,.card:focus-within .card-overlay{opacity:1}
+.play-fab{
+  width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,92,255,.5);
+  transform:scale(.7);transition:var(--t-med);
+}
+.card:hover .play-fab{transform:scale(1)}
+.card-badge{
+  position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+  font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;color:#fff;
+}
+.badge-new{background:var(--success)}.badge-hot{background:#e2574c}.badge-feat{background:var(--accent)}.badge-mp{background:#0e9f9f}
+.fav-btn{
+  position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:34px;height:34px;
+  border-radius:10px;display:grid;place-items:center;
+  background:rgba(8,10,16,.55);backdrop-filter:blur(6px);color:#cfd6e4;transition:var(--t-fast);
+}
+.fav-btn:hover{color:#fff;background:rgba(8,10,16,.8)}
+.fav-btn.active{color:#ff3355;animation:favGlow .55s cubic-bezier(.2,1.6,.4,1)}
+.fav-btn.active svg{fill:#ff3355;stroke:#ff3355;filter:drop-shadow(0 0 7px rgba(255,51,85,.9)) drop-shadow(0 0 16px rgba(255,51,85,.45))}
+@keyframes favGlow{0%{transform:scale(1)}40%{transform:scale(1.4);filter:drop-shadow(0 0 18px rgba(255,51,85,1))}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+.card-body{padding:12px 14px 14px}
+.card-title{font-size:14.5px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--text-3)}
+.card-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--text-3)}
+.card-meta .cat{color:var(--text-2);font-weight:700}
+
+/* ============ CAROUSEL ============ */
+.carousel{position:relative}
+.car-track{
+  display:flex;gap:var(--sp-4);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none;
+}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{flex:0 0 clamp(210px,22vw,260px);scroll-snap-align:start}
+.car-track>.card{width:auto}
+.car-nav{
+  position:absolute;top:-52px;inset-inline-end:0;display:flex;gap:8px;
+}
+.car-arrow{
+  width:34px;height:34px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border);color:var(--text-2);display:grid;place-items:center;transition:var(--t-fast);
+}
+.car-arrow:hover:not([disabled]){background:var(--surface-3);color:#fff;border-color:var(--border-2)}
+.car-arrow[disabled]{opacity:.35;cursor:default}
+@media(max-width:700px){.car-nav{display:none}}
+
+/* ============ CATEGORY TILES ============ */
+.cat-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--sp-3)}
+.cat-tile{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);transition:var(--t-fast);
+}
+.cat-tile:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--surface-2)}
+.cat-tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
+.cat-tile .n{font-weight:800;font-size:14px}
+.cat-tile .c{font-size:11.5px;color:var(--text-3)}
+
+/* ============ PAGES ============ */
+.page-head{margin-bottom:var(--sp-6)}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);margin-bottom:10px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--accent)}
+.page-title{font-size:clamp(24px,3vw,32px);font-weight:900}
+.page-desc{color:var(--text-2);font-size:14.5px;margin-top:6px;max-width:640px}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:var(--sp-4) 0 var(--sp-5)}
+.toolbar .count{font-size:13px;color:var(--text-3)}
+.select{
+  height:40px;padding:0 14px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--border-2);font-size:13.5px;font-weight:700;outline:none;cursor:pointer;
+}
+.select option{background:var(--surface-2)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:7px 15px;border-radius:99px;font-size:13px;font-weight:700;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);transition:var(--t-fast);
+}
+.chip:hover{border-color:var(--border-2);color:var(--text-1)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:#cfc4ff}
+
+/* ============ GAME PAGE ============ */
+.player-wrap{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;background:#05070c;
+  border:1px solid var(--border);aspect-ratio:16/9;box-shadow:var(--shadow-2);margin:var(--sp-4) 0 var(--sp-6);
+}
+.player-wrap:fullscreen{aspect-ratio:auto;border-radius:0;border:none}
+.player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
+.player-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;z-index:0}
+.player-cover::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,6,10,.9),rgba(4,6,10,.45));z-index:1}
+.player-cover>*{position:relative;z-index:2}
+.player-load-note{font-size:13px;color:var(--text-2)}
+.player-bar{
+  position:absolute;bottom:0;inset-inline:0;z-index:5;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;background:linear-gradient(to top,rgba(4,6,10,.85),transparent);opacity:0;transition:var(--t-fast);
+}
+.player-wrap:hover .player-bar{opacity:1}
+.game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.game-head h1{font-size:clamp(22px,3vw,30px);font-weight:900}
+.game-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.game-desc{color:var(--text-2);font-size:15px;max-width:760px;margin-bottom:var(--sp-6)}
+.meta-panel{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-3);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:var(--sp-5);margin-bottom:var(--sp-6);
+}
+.meta-item .k{font-size:12px;color:var(--text-3);margin-bottom:3px}
+.meta-item .v{font-size:14px;font-weight:700}
+.meta-item .v a{color:var(--accent)}
+.rights-box{
+  background:rgba(46,204,113,.06);border:1px solid rgba(46,204,113,.2);
+  border-radius:var(--r-md);padding:14px 18px;font-size:13px;color:var(--text-2);margin-bottom:var(--sp-6);
+}
+.rights-box b{color:var(--success)}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-6)}
+.tag{font-size:12.5px;font-weight:700;padding:5px 13px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
+.related-title{font-size:19px;font-weight:800;margin:var(--sp-8) 0 var(--sp-4)}
+
+
+/* ============ GAME PLAYER (مشغّل صفحة اللعبة — مدمج داخليًا) ============ */
+.player-wrap iframe{background:#000}
+.load-note{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--text-3);font-size:14px;text-align:center;padding:16px;background:#05070c;transition:opacity .4s;}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite;display:inline-block;vertical-align:-4px;}
+.player-bar span{margin-inline-start:auto;font-size:12px;color:var(--text-2);}
+@media (pointer:coarse){.player-bar{opacity:1}}
+/* ملء الشاشة: إخفاء كل شيء داخل المشغّل — يبقى الإطار فقط */
+.player-wrap:fullscreen .player-bar,.player-wrap.fs .player-bar{display:none}
+.player-wrap:fullscreen .load-note{display:none !important}
+.player-wrap:fullscreen::after,.player-wrap:fullscreen::before{display:none}
+/* ============ FORMS ============ */
+.form-card{
+  max-width:640px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:clamp(20px,3vw,34px);
+}
+.field{margin-bottom:var(--sp-4)}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 14px;border-radius:11px;font-size:14px;outline:none;
+  background:var(--bg-2);border:1px solid var(--border-2);transition:var(--t-fast);
+}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field .err{display:none;font-size:12.5px;color:#ff8a80;margin-top:5px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.form-note{font-size:12.5px;color:var(--text-3);margin-top:var(--sp-3)}
+
+/* ============ MODAL / TOAST ============ */
+.modal-bd{position:fixed;inset:0;z-index:300;background:rgba(4,6,10,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bd.open{display:flex;animation:fadeIn var(--t-fast)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(520px,100%);max-height:88vh;overflow-y:auto;background:var(--surface-2);
+  border:1px solid var(--border-2);border-radius:var(--r-xl);padding:clamp(20px,3vw,30px);
+  box-shadow:var(--shadow-3);animation:modalIn var(--t-med);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--sp-4)}
+.modal-head h3{font-size:18px;font-weight:800}
+.toasts{position:fixed;bottom:20px;inset-inline-start:20px;z-index:400;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw - 40px))}
+.toast{
+  display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:13px;
+  background:var(--surface-3);border:1px solid var(--border-2);box-shadow:var(--shadow-3);
+  font-size:13.5px;font-weight:700;animation:toastIn var(--t-med);
+}
+.toast.out{animation:toastOut var(--t-med) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px)}}
+.toast.success{border-inline-start:3px solid var(--success)}
+.toast.error{border-inline-start:3px solid var(--danger)}
+.toast.info{border-inline-start:3px solid var(--accent)}
+
+/* ============ EMPTY / 404 / LEGAL ============ */
+.empty{
+  text-align:center;padding:var(--sp-10) var(--sp-4);color:var(--text-3);
+  border:1px dashed var(--border-2);border-radius:var(--r-xl);
+}
+.empty .big{font-size:46px;margin-bottom:12px}
+.empty h3{color:var(--text-1);font-size:19px;margin-bottom:6px}
+.empty p{font-size:14px;margin-bottom:18px}
+.e404{text-align:center;padding:clamp(40px,8vw,90px) 20px}
+.e404 .code{font-size:clamp(70px,14vw,130px);font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--accent),#4a3aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e404 h2{font-size:24px;font-weight:900;margin:14px 0 8px}
+.e404 p{color:var(--text-2);margin-bottom:24px}
+.legal{max-width:760px}
+.legal h2{font-size:21px;font-weight:800;margin:var(--sp-8) 0 var(--sp-3)}
+.legal p,.legal li{color:var(--text-2);font-size:14.5px;margin-bottom:10px}
+.legal ul{padding-inline-start:22px}
+
+/* ============ NOTIF DROPDOWN ============ */
+.notif-drop{
+  position:fixed;top:calc(var(--header-h) + 6px);inset-inline-end:clamp(14px,2.5vw,28px);z-index:140;
+  width:300px;background:var(--surface-2);border:1px solid var(--border-2);border-radius:14px;
+  box-shadow:var(--shadow-3);display:none;overflow:hidden;
+}
+.notif-drop.open{display:block;animation:dropIn var(--t-med)}
+.notif-head{padding:12px 16px;font-weight:800;font-size:14px;border-bottom:1px solid var(--border)}
+.notif-body{padding:22px 16px;text-align:center;color:var(--text-3);font-size:13px}
+
+/* ============ FOOTER ============ */
+.footer{border-top:1px solid var(--border);background:var(--bg-1);margin-top:auto}
+.footer-inner{
+  max-width:1400px;margin:0 auto;padding:var(--sp-8) clamp(16px,3vw,40px) var(--sp-6);
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp-8);
+}
+@media(max-width:820px){.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-inner{grid-template-columns:1fr}}
+.footer h4{font-size:14px;font-weight:800;margin-bottom:14px;color:var(--text-1)}
+.footer a{display:block;font-size:13.5px;color:var(--text-3);padding:4px 0;transition:var(--t-fast)}
+.footer a:hover{color:var(--accent)}
+.footer-about{color:var(--text-3);font-size:13.5px;max-width:320px;margin-top:10px}
+.footer-bottom{
+  border-top:1px solid var(--border);padding:16px;text-align:center;
+  font-size:12.5px;color:var(--text-3);
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+<base target="_self">
+<base target="_blank">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="AAM — الرئيسية">
+      <img class="brand-logo" src="https://cdn.phototourl.com/member/2026-09-25-dd3399a2-a9d2-41cb-b0d8-dcd2b212f985.png" alt="AAM" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.style.display='none';var m=this.parentElement.querySelector('.brand-mark');if(m)m.style.display='grid'"><span class="brand-mark" style="display:none">AAM</span><span class="brand-name">AAM</span>
+    </a>
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="searchInput" type="text" placeholder="ابحث عن الألعاب..." autocomplete="off" role="combobox" aria-expanded="false" aria-label="البحث عن الألعاب">
+      </div>
+      <div class="search-drop" id="searchDrop" role="listbox"></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="favBtn" aria-label="المفضلة" title="المفضلة">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="notifBtn" aria-label="الإشعارات" title="الإشعارات">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="notif-drop" id="notifDrop">
+    <div class="notif-head">الإشعارات</div>
+    <div class="notif-body">لا توجد إشعارات جديدة.<br>نحترم تركيزك — لا نرسل إشعارات مزعجة.</div>
+  </div>
+
+  <div class="main-row">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+      <button class="icon-btn drawer-close" id="drawerClose" aria-label="إغلاق القائمة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <nav id="sideNav"></nav>
+      <button class="collapse-btn" id="collapseBtn" aria-label="طي القائمة الجانبية">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+        <span>طي القائمة</span>
+      </button>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ================= MAIN ================= -->
+    <main class="content" id="page" tabindex="-1"></main>
+  </div>
+
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#/"><img class="brand-logo" src="https://cdn.phototourl.com/member/2026-09-25-dd3399a2-a9d2-41cb-b0d8-dcd2b212f985.png" alt="AAM" loading="eager" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.style.display='none';var m=this.parentElement.querySelector('.brand-mark');if(m)m.style.display='grid'"><span class="brand-mark" style="display:none">AAM</span><span class="brand-name">AAM</span></a>
+        <p class="footer-about">منصة ألعاب عربية حديثة. نُشغّل ألعاب HTML5 حقيقية عبر منصة MadKid Games بتراخيص توزيع رسمية — كل ذلك داخل نفس الصفحة.</p>
+      </div>
+      <div>
+        <h4>المنصة</h4>
+        <a href="#/new">الجديدة</a><a href="#/trending">الرائجة</a><a href="#/featured">المختارة</a><a href="#/multiplayer">تعدد اللاعبين</a><a href="#/about">عن المنصة</a>
+      </div>
+      <div>
+        <h4>الحساب</h4>
+        <a href="#/favorites">المفضلة</a><a href="#/recent">آخر ما لعبت</a><a href="#/submit-game">أرسل لعبتك</a><a href="#/report">الإبلاغ عن مشكلة</a>
+      </div>
+      <div>
+        <h4>قانوني</h4>
+        <a href="#/privacy">سياسة الخصوصية</a><a href="#/terms">شروط الاستخدام</a><a href="#/copyright">حقوق المحتوى</a><a href="#/contact">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 AAM — جميع الحقوق محفوظة. الألعاب الخارجية ملك لمطوريها وموزعة عبر MadKid Games وفق تراخيصها الموثقة.</div>
+  </footer>
+</div>
+
+<!-- ================= MODAL / TOASTS ================= -->
+<div class="modal-bd" id="modalBd">
+  <div class="modal" role="dialog" aria-modal="true" id="modalBox"></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* =====================================================
+   AAM — بيانات الألعاب المدمجة داخل الملف الواحد
+   الألعاب حقيقية من MadKid Games بروابط التضمين الرسمية
+   ===================================================== */
+/* ---------- Categories ---------- */
+const CATEGORIES = [
+  {id:'action',  name:'أكشن',     hue:8,   desc:'ألعاب أكشن سريعة تختبر سرعة ردود أفعالك ودقتك.'},
+  {id:'puzzle',  name:'ألغاز',    hue:265, desc:'ألغاز وتحديات ذهنية تناسب محبي التفكير والتخطيط.'},
+  {id:'skill',   name:'مهارات',   hue:190, desc:'ألعاب مهارات تركز على الدقة والتوقيت والتحكم.'},
+  {id:'casual',  name:'كاجوال',   hue:150, desc:'ألعاب خفيفة وممتعة يمكن لعبها في أي وقت.'},
+  {id:'strategy',name:'إستراتيجية',hue:45, desc:'ألعاب تخطيط وتفكير استراتيجي خطوة بخطوة.'},
+  {id:'arcade',  name:'أركيد',    hue:330, desc:'ألعاب أركيد كلاسيكية الطابع بروح حديثة.'},
+  {id:'racing',  name:'سباق',     hue:215, desc:'ألعاب سرعة وسباقات تحبس الأنفاس.'},
+  {id:'sports',  name:'رياضة',    hue:140, desc:'ألعاب رياضية: كرة قدم وتنس وكرة طاولة وأكثر.'},
+  {id:'cooking', name:'طبخ',      hue:25,  desc:'ألعاب طبخ وتحضير أشهى الأطباق والحلويات.'},
+  {id:'fashion', name:'موضة وتلبيس',hue:320, desc:'ألعاب موضة وتنسيق إطلالات وأزياء للبنات.'},
+];
+
+
+/* ---------- Games Catalog ---------- */
+/* ملاحظة: الألعاب أدناه ألعاب HTML5 حقيقية من منصة MadKid Games وتُشغَّل من مصادرها الرسمية داخل نفس الصفحة. */
+/* ---------- الألعاب الأكثر رواجًا: في المقدمة والهيدر والتحميل المسبق ---------- */
+const PRIORITY_SLUGS=["subway-surfers", "angry-birds-2", "johnny-trigger-action-shooter", "fallzone-io", "plants-vs-zombies", "going-balls", "brain-on-dot-physics", "pixel-path"];
+
+let GAMES = [
+  { id:1, slug:"subway-surfers", title:"Subway Surfers", category:"arcade", tags:["جري", "مترو", "أركيد"],
+    desc:"اجرِ بأقصى سرعة في شوارع المترو، تفادَ القطارات واجمع العملات الذهبية في أشهر لعبة جري في العالم.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/subway-surfers",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/img.rocketgames.io/4746e535fe0b92956f6dd24d2dbf1310628da68b.jpg",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/subway-surfers", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:2, slug:"brain-on-dot-physics", title:"Brain on Dot Physics", category:"puzzle", tags:["فيزياء", "ألغاز", "ذكاء"],
+    desc:"حل ألغاز الفيزياء الممتعة ووجّه النقطة إلى هدفها بذكاء ودقة في كل مستوى.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/brain-on-dot-physics",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/assets.nintendo.com/976eb69d2d60e6bec2ee2f69f06aa6d058da2b2c",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/brain-on-dot-physics", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:3, slug:"angry-birds-2", title:"Angry Birds 2", category:"casual", tags:["طيور", "قذف", "مرح"],
+    desc:"قذف الطيور الغاضبة على الحصون وأسقط الخنازير الخضراء في الجزء الأشهر من السلسلة الأسطورية.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/angry-birds-2",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/images7.alphacoders.com/c42bfe9e0c2ed3f5cc018ea33f61ea15ad4a3a7e.jpg",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/angry-birds-2", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:4, slug:"johnny-trigger-action-shooter", title:"Johnny Trigger Action Shooter", category:"action", tags:["أكشن", "تصويب", "حركة"],
+    desc:"انطلق في معارك أكشن سينمائية بحركة بطيئة، اقفز وأطلق النار وأسقط العصابات بأناقة.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/johnny-trigger-action-shooter",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/img.poki-cdn.com/53ac82076ac57fce907be4d93b58ac146ff844bd.png",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/johnny-trigger-action-shooter", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:5, slug:"bowmasters-archery-shooting", title:"Bowmasters Archery Shooting", category:"skill", tags:["قوس", "تصويب", "مهارة"],
+    desc:"صوّب بقوسك بحساب دقيق للزاوية والقوة واهزم خصومك في مبارزات رماية ممتعة ومليئة بالضحك.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/bowmasters-archery-shooting",
+    thumbnail:"https://www.madkidgames.com/games/bowmasters-archery-shooting/thumb_2.jpg",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/bowmasters-archery-shooting", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:6, slug:"brain-it-on-physics-puzzles", title:"Brain It On: Physics Puzzles", category:"puzzle", tags:["رسم", "فيزياء", "ألغاز"],
+    desc:"ارسم الأشكال بنفسك واستخدم قوانين الفيزياء لحل ألغاز مبتكرة في واحدة من أذكى ألعاب الألغاز.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.madkidgames.com/full/brain-it-on-physics-puzzles",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/static-images.aptoide.com/a30abd4d01101b30c1c5783a1d262f5153417a28",
+    rights:{ sourceUrl:"https://www.madkidgames.com/game/brain-it-on-physics-puzzles", developer:"MadKid Games", licenseName:"MadKid Games Embed", licenseUrl:"https://www.madkidgames.com", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر MadKid Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:7, slug:"geometry-dash-lite", title:"Geometry Dash Lite", category:"skill", tags:["هندسي", "إيقاع", "قفز"],
+    desc:"اقفز وتفادَ العوائق على إيقاع الموسيقى في النسخة الخفيفة من أشهر لعبة صعبة في العالم.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/geometry-dash-lite",
+    thumbnail:"https://img.rocketgames.io/big/games/g/geometry-dash-lite/geometry-dash-lite.89a429.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/geometry-dash-lite", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:8, slug:"pixel-path", title:"Pixel Path", category:"puzzle", tags:["بكسل", "مسار", "ألغاز"],
+    desc:"ارسم المسار الصحيح ووجّه الشخصية عبر عوالم البكسل في ألغاز ممتعة تزداد صعوبة تدريجيًا.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/pixel-path",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/img.rocketgames.io/83fecd6e3756d8b5d360ff4d691629ac1ab1d0cb.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/pixel-path", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:9, slug:"snow-chase", title:"Snow Chase", category:"racing", tags:["ثلج", "مطاردة", "سرعة"],
+    desc:"انزلق على الثلج وهرب من المطاردة في سباق شتوي مليء بالمنعطفات الخطرة والإثارة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/snow-chase",
+    thumbnail:"https://img.rocketgames.io/big/games/s/snow-chase/snow-chase.ed769b.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/snow-chase", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:10, slug:"going-balls", title:"Going Balls", category:"casual", tags:["كرة", "سباق", "منعطفات"],
+    desc:"دحرج كرتك بسرعة جنونية عبر مسارات مليئة بالمنعطفات والقفزات في لعبة الكرات الأكثر إدمانًا.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/going-balls",
+    thumbnail:"https://img.rocketgames.io/big/games/g/going-balls/going-balls.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/going-balls", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:11, slug:"fallzone-io", title:"FallZone io", category:"action", tags:["سقوط", "آيو", "بقاء"],
+    desc:"قاتل واسقط خصومك في حفرة FallZone في معارك آيو سريعة — آخر من يقف على الأرض هو الفائز.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fallzone-io",
+    thumbnail:"https://kimi-web-img.kimi.ai/img/web-games.io/97f7147f47dbc24a09fcdc4ede518c2d847560ef.png",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fallzone-io", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:12, slug:"geometry-dash", title:"Geometry Dash", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Geometry Dash — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/geometry-dash",
+    thumbnail:"https://img.rocketgames.io/big/games/g/geometry-dash/geometry-dash.d0b886.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/geometry-dash", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:13, slug:"geometry-dash-subzero", title:"Geometry Dash Subzero", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Geometry Dash Subzero — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/geometry-dash-subzero",
+    thumbnail:"https://img.rocketgames.io/big/games/g/geometry-dash-subzero/geometry-dash-subzero.e92d79.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/geometry-dash-subzero", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:14, slug:"geometry-dash-meltdown", title:"Geometry Dash Meltdown", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Geometry Dash Meltdown — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/geometry-dash-meltdown",
+    thumbnail:"https://img.rocketgames.io/big/games/g/geometry-dash-meltdown/geometry-dash-meltdown.e58673.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/geometry-dash-meltdown", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:15, slug:"geometry-dash-wave", title:"Geometry Dash Wave", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Geometry Dash Wave — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/geometry-dash-wave",
+    thumbnail:"https://img.rocketgames.io/big/games/g/geometry-dash-wave/geometry-dash-wave.fec014.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/geometry-dash-wave", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:16, slug:"plants-vs-zombies", title:"Plants vs Zombies", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Plants vs Zombies — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/plants-vs-zombies",
+    thumbnail:"https://img.rocketgames.io/big/games/p/plants-vs-zombies/plants-vs-zombies.195c08.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/plants-vs-zombies", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:17, slug:"happy-wheels", title:"Happy Wheels", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Happy Wheels — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/happy-wheels",
+    thumbnail:"https://img.rocketgames.io/big/games/h/happy-wheels/happy-wheels.d59c84.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/happy-wheels", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:18, slug:"cuphead", title:"Cuphead", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Cuphead — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/cuphead",
+    thumbnail:"https://img.rocketgames.io/big/games/c/cuphead/cuphead.d3b461.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/cuphead", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:19, slug:"2048", title:"2048", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات 2048 الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/2048",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231c2438%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b0f1c%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%2788%27%20y%3D%2718%27%20width%3D%27304%27%20height%3D%27290%27%20rx%3D%2716%27%20fill%3D%27rgba%28255%2C255%2C255%2C.06%29%27%2F%3E%3Crect%20x%3D%2798%27%20y%3D%2728%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23eee4da%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27130%27%20y%3D%2769%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%233a2e24%27%20text-anchor%3D%27middle%27%3E2%3C%2Ftext%3E%3Crect%20x%3D%27171%27%20y%3D%2728%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23ede0c8%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27203%27%20y%3D%2769%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%233a2e24%27%20text-anchor%3D%27middle%27%3E4%3C%2Ftext%3E%3Crect%20x%3D%27244%27%20y%3D%2728%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f2b179%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27276%27%20y%3D%2769%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E8%3C%2Ftext%3E%3Crect%20x%3D%27317%27%20y%3D%2728%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f59563%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27349%27%20y%3D%2769%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E16%3C%2Ftext%3E%3Crect%20x%3D%2798%27%20y%3D%2798%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23ede0c8%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27130%27%20y%3D%27139%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%233a2e24%27%20text-anchor%3D%27middle%27%3E4%3C%2Ftext%3E%3Crect%20x%3D%27171%27%20y%3D%2798%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f2b179%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27203%27%20y%3D%27139%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E8%3C%2Ftext%3E%3Crect%20x%3D%27244%27%20y%3D%2798%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f59563%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27276%27%20y%3D%27139%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E16%3C%2Ftext%3E%3Crect%20x%3D%27317%27%20y%3D%2798%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f67c5f%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27349%27%20y%3D%27139%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E32%3C%2Ftext%3E%3Crect%20x%3D%2798%27%20y%3D%27168%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f2b179%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27130%27%20y%3D%27209%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E8%3C%2Ftext%3E%3Crect%20x%3D%27171%27%20y%3D%27168%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f59563%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27203%27%20y%3D%27209%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E16%3C%2Ftext%3E%3Crect%20x%3D%27244%27%20y%3D%27168%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f67c5f%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27276%27%20y%3D%27209%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E32%3C%2Ftext%3E%3Crect%20x%3D%27317%27%20y%3D%27168%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f65e3b%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27349%27%20y%3D%27209%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E64%3C%2Ftext%3E%3Crect%20x%3D%2798%27%20y%3D%27238%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f59563%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27130%27%20y%3D%27279%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E16%3C%2Ftext%3E%3Crect%20x%3D%27171%27%20y%3D%27238%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f67c5f%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27203%27%20y%3D%27279%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E32%3C%2Ftext%3E%3Crect%20x%3D%27244%27%20y%3D%27238%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23f65e3b%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27276%27%20y%3D%27279%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E64%3C%2Ftext%3E%3Crect%20x%3D%27317%27%20y%3D%27238%27%20width%3D%2764%27%20height%3D%2762%27%20rx%3D%2710%27%20fill%3D%27%23edc22e%27%20stroke%3D%27rgba%280%2C0%2C0%2C.2%29%27%20stroke-width%3D%271%27%2F%3E%3Ctext%20x%3D%27349%27%20y%3D%27279%27%20font-family%3D%27Arial%27%20font-size%3D%2720%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3E2048%3C%2Ftext%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3E2048%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/2048", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:20, slug:"google-snake", title:"Google Snake", category:"arcade", tags:["أركيد", "Rocket Games"],
+    desc:"عش أجواء الأركيد الكلاسيكية مع Google Snake — بسيطة، سريعة، ومرحة بلا حدود.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/google-snake",
+    thumbnail:"https://img.rocketgames.io/big/games/g/google-snake/google-snake.4e3992.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/google-snake", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:21, slug:"google-pac-man", title:"Google Pac-Man", category:"arcade", tags:["أركيد", "Rocket Games"],
+    desc:"عش أجواء الأركيد الكلاسيكية مع Google Pac-Man — بسيطة، سريعة، ومرحة بلا حدود.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/google-pac-man",
+    thumbnail:"https://img.rocketgames.io/big/games/g/google-pac-man/google-pac-man.75cebb.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/google-pac-man", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:22, slug:"pacman", title:"Pacman", category:"arcade", tags:["أركيد", "Rocket Games"],
+    desc:"عش أجواء الأركيد الكلاسيكية مع Pacman — بسيطة، سريعة، ومرحة بلا حدود.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/pacman",
+    thumbnail:"https://img.rocketgames.io/big/games/p/pacman/pacman.a80964.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/pacman", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:23, slug:"run-3", title:"Run 3", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Run 3 — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/run-3",
+    thumbnail:"https://img.rocketgames.io/big/games/r/run-3/run-3.9198aa.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/run-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:24, slug:"tank-trouble", title:"Tank Trouble", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Tank Trouble — هل أنت مستعد؟",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/tank-trouble",
+    thumbnail:"https://img.rocketgames.io/big/games/t/tank-trouble/tank-trouble-2.d3fc55.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/tank-trouble", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:25, slug:"bloons-tower-defense-5", title:"Bloons Tower Defense 5", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Bloons Tower Defense 5 — تحدي استراتيجي حقيقي.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/bloons-tower-defense-5",
+    thumbnail:"https://img.rocketgames.io/big/games/b/bloons-tower-defense-5/bloons-tower-defense-5.206110.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/bloons-tower-defense-5", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:26, slug:"bloons-tower-defense-4", title:"Bloons Tower Defense 4", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Bloons Tower Defense 4 — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/bloons-tower-defense-4",
+    thumbnail:"https://img.rocketgames.io/big/games/b/bloons-tower-defense-4/bloons-tower-defense-4.7a0a3c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/bloons-tower-defense-4", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:27, slug:"bloons-tower-defense-3", title:"Bloons Tower Defense 3", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Bloons Tower Defense 3 — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/bloons-tower-defense-3",
+    thumbnail:"https://img.rocketgames.io/big/games/b/bloons-tower-defense-3/bloons-tower-defense-3.96b232.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/bloons-tower-defense-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:28, slug:"wordle", title:"Wordle", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Wordle الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/wordle",
+    thumbnail:"https://img.rocketgames.io/big/games/w/wordle/wordle.a206db.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/wordle", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:29, slug:"quordle", title:"Quordle", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Quordle الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/quordle",
+    thumbnail:"https://img.rocketgames.io/big/games/q/quordle/quordle.14cc6b.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/quordle", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:30, slug:"doodle-jump", title:"Doodle Jump", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Doodle Jump — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/doodle-jump",
+    thumbnail:"https://img.rocketgames.io/big/games/d/doodle-jump/doodle-jump.aa1ed3.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/doodle-jump", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:31, slug:"papa-s-pizzeria", title:"Papa's Pizzeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Pizzeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-pizzeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-pizzeria/papa-s-pizzeria.eadaf4.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-pizzeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:32, slug:"papa-s-burgeria", title:"Papa's Burgeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Burgeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-burgeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-burgeria/papa-s-burgeria.a580f1.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-burgeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:33, slug:"papa-s-freezeria", title:"Papa's Freezeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Freezeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-freezeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-freezeria/papa-s-freezeria.8f713f.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-freezeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:34, slug:"papa-s-pancakeria", title:"Papa's Pancakeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Pancakeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-pancakeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-pancakeria/papa-s-pancakeria.59733d.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-pancakeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:35, slug:"papa-s-bakeria", title:"Papa's Bakeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Bakeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-bakeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-bakeria/papa-s-bakeria.4f965b.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-bakeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:36, slug:"papa-s-wingeria", title:"Papa's Wingeria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Wingeria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-wingeria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-wingeria/papa-s-wingeria.1d36e5.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-wingeria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:37, slug:"papa-s-scooperia", title:"Papa's Scooperia", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Scooperia — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-scooperia",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-scooperia/papa-s-scooperia.dff37d.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-scooperia", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:38, slug:"papa-s-donuteria", title:"Papa's Donuteria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Donuteria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-donuteria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-donuteria/papa-s-donuteria.13e500.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-donuteria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:39, slug:"papa-s-sushiria", title:"Papa's Sushiria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Sushiria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-sushiria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-sushiria/papa-s-sushiria.61ce45.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-sushiria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:40, slug:"papa-s-taco-mia", title:"Papa's Taco Mia", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Taco Mia — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-taco-mia",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-taco-mia/papa-s-taco-mia.312d37.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-taco-mia", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:41, slug:"papa-s-pastaria", title:"Papa's Pastaria", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Papa's Pastaria — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/papas-pastaria",
+    thumbnail:"https://img.rocketgames.io/big/games/p/papas-pastaria/papa-s-pastaria.83ed32.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/papa-s-pastaria", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:42, slug:"getting-over-it", title:"Getting Over It", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Getting Over It — هل أنت مستعد؟",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/getting-over-it",
+    thumbnail:"https://img.rocketgames.io/big/games/g/getting-over-it/getting-over-it.576dd7.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/getting-over-it", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:43, slug:"age-of-war", title:"Age of War", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Age of War — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/age-of-war",
+    thumbnail:"https://img.rocketgames.io/big/games/a/age-of-war/age-of-war.d43946.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/age-of-war", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:44, slug:"age-of-war-2", title:"Age of War 2", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Age of War 2 — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/age-of-war-2",
+    thumbnail:"https://img.rocketgames.io/big/games/a/age-of-war-2/age-of-war-2.ae8270.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/age-of-war-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:45, slug:"gun-mayhem", title:"Gun Mayhem", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Gun Mayhem — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/gun-mayhem",
+    thumbnail:"https://img.rocketgames.io/big/games/g/gun-mayhem/gun-mayhem.f1da96.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/gun-mayhem", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:46, slug:"gun-mayhem-2", title:"Gun Mayhem 2", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Gun Mayhem 2 — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/gun-mayhem-2",
+    thumbnail:"https://img.rocketgames.io/big/games/g/gun-mayhem-2/gun-mayhem-2-more-mayhem.da2271.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/gun-mayhem-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:47, slug:"learn-to-fly", title:"Learn to Fly", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Learn to Fly — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/learn-to-fly",
+    thumbnail:"https://img.rocketgames.io/big/games/l/learn-to-fly/learn-to-fly.862757.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/learn-to-fly", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:48, slug:"learn-to-fly-2", title:"Learn to Fly 2", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Learn to Fly 2 — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/learn-to-fly-2",
+    thumbnail:"https://img.rocketgames.io/big/games/l/learn-to-fly-2/learn-to-fly-2.efca73.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/learn-to-fly-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:49, slug:"learn-to-fly-3", title:"Learn to Fly 3", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Learn to Fly 3 — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/learn-to-fly-3",
+    thumbnail:"https://img.rocketgames.io/big/games/l/learn-to-fly-3/learn-to-fly-3.b3bfeb.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/learn-to-fly-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:50, slug:"stickman-hook", title:"Stickman Hook", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Stickman Hook — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/stickman-hook",
+    thumbnail:"https://img.rocketgames.io/big/games/s/stickman-hook/stickman-hook.ee7dc0.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/stickman-hook", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:51, slug:"madalin-stunt-cars", title:"Madalin Stunt Cars", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Madalin Stunt Cars — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/madalin-stunt-cars",
+    thumbnail:"https://img.rocketgames.io/big/games/m/madalin-stunt-cars/madalin-stunt-cars.6b67c6.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/madalin-stunt-cars", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:52, slug:"madalin-stunt-cars-2", title:"Madalin Stunt Cars 2", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Madalin Stunt Cars 2 — قيادة وسباقات لا تهدأ.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/madalin-stunt-cars-2",
+    thumbnail:"https://img.rocketgames.io/big/games/m/madalin-stunt-cars-2/madalin-stunt-cars-2.26a7a4.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/madalin-stunt-cars-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:53, slug:"madalin-stunt-cars-3", title:"Madalin Stunt Cars 3", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Madalin Stunt Cars 3 — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/madalin-stunt-cars-3",
+    thumbnail:"https://img.rocketgames.io/big/games/m/madalin-stunt-cars-3/madalin-stunt-cars-3.a4c881.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/madalin-stunt-cars-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:54, slug:"madalin-cars-multiplayer", title:"Madalin Cars Multiplayer", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Madalin Cars Multiplayer — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/madalin-cars-multiplayer",
+    thumbnail:"https://img.rocketgames.io/big/games/m/madalin-cars-multiplayer/madalin-cars-multiplayer.a59c24.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/madalin-cars-multiplayer", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:55, slug:"earn-to-die", title:"Earn to Die", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Earn to Die — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/earn-to-die",
+    thumbnail:"https://img.rocketgames.io/big/games/e/earn-to-die/earn-to-die.093975.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/earn-to-die", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:56, slug:"earn-to-die-2", title:"Earn to Die 2", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Earn to Die 2 — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/earn-to-die-2",
+    thumbnail:"https://img.rocketgames.io/big/games/e/earn-to-die-2/earn-to-die-2.4fcf14.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/earn-to-die-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:57, slug:"the-impossible-quiz", title:"The Impossible Quiz", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات The Impossible Quiz الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/the-impossible-quiz",
+    thumbnail:"https://img.rocketgames.io/big/games/t/the-impossible-quiz/the-impossible-quiz.c83225.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/the-impossible-quiz", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:58, slug:"fancy-pants", title:"Fancy Pants", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Fancy Pants — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fancy-pants",
+    thumbnail:"https://img.rocketgames.io/big/games/f/fancy-pants/fancy-pants.26e478.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fancy-pants", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:59, slug:"fancy-pants-2", title:"Fancy Pants 2", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Fancy Pants 2 — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fancy-pants-2",
+    thumbnail:"https://img.rocketgames.io/big/games/f/fancy-pants-2/fancy-pants-2.bc9838.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fancy-pants-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:60, slug:"fancy-pants-3", title:"Fancy Pants 3", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Fancy Pants 3 — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fancy-pants-3",
+    thumbnail:"https://img.rocketgames.io/big/games/f/fancy-pants-3/fancy-pants-3.4c1b4c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fancy-pants-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:61, slug:"fancy-pants-4-part-1", title:"Fancy Pants 4: Part 1", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Fancy Pants 4: Part 1 — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fancy-pants-4-part-1",
+    thumbnail:"https://img.rocketgames.io/big/games/f/fancy-pants-4-part-1/fancy-pants-4-part-1.932329.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fancy-pants-4-part-1", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:62, slug:"riddle-school", title:"Riddle School", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Riddle School الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/riddle-school",
+    thumbnail:"https://img.rocketgames.io/big/games/r/riddle-school/riddle-school.b56ed3.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/riddle-school", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:63, slug:"riddle-school-2", title:"Riddle School 2", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Riddle School 2 الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/riddle-school-2",
+    thumbnail:"https://img.rocketgames.io/big/games/r/riddle-school-2/riddle-school-2.78d3ed.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/riddle-school-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:64, slug:"riddle-school-3", title:"Riddle School 3", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Riddle School 3 الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/riddle-school-3",
+    thumbnail:"https://img.rocketgames.io/big/games/r/riddle-school-3/riddle-school-3.ab53f1.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/riddle-school-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:65, slug:"riddle-school-5", title:"Riddle School 5", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Riddle School 5 الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/riddle-school-5",
+    thumbnail:"https://img.rocketgames.io/big/games/r/riddle-school-5/riddle-school-5.ac6eb4.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/riddle-school-5", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:66, slug:"pizza-tower", title:"Pizza Tower", category:"cooking", tags:["طبخ", "Rocket Games"],
+    desc:"أدِر مطبخك وقدّم أشهى الأطباق لعملائك في Pizza Tower — لعبة طبخ ممتعة تختبر سرعتك ودقتك.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/pizza-tower",
+    thumbnail:"https://img.rocketgames.io/big/games/p/pizza-tower/pizza-tower.09d5a5.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/pizza-tower", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:67, slug:"baldi-s-basics-in-education-and-learning", title:"Baldi's Basics in Education and Learning", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Baldi's Basics in Education and Learning — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/baldi-s-basics-in-education-and-learning",
+    thumbnail:"https://img.rocketgames.io/big/games/b/baldi-s-basics-in-education-and-learning/baldi-s-basics-in-education-and-learning.7f1a09.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/baldi-s-basics-in-education-and-learning", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:68, slug:"a-dance-of-fire-and-ice", title:"A Dance of Fire and Ice", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في A Dance of Fire and Ice — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/a-dance-of-fire-and-ice",
+    thumbnail:"https://img.rocketgames.io/big/games/a/a-dance-of-fire-and-ice/a-dance-of-fire-and-ice.62325c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/a-dance-of-fire-and-ice", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:69, slug:"idle-breakout", title:"Idle Breakout", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Idle Breakout — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/idle-breakout",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23141a2e%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2305070c%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%27185%27%20y%3D%27298%27%20width%3D%27110%27%20height%3D%2714%27%20rx%3D%277%27%20fill%3D%27%237c5cff%27%20filter%3D%27url%28%23gl%29%27%2F%3E%3Crect%20x%3D%2748%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27114%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5d623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27246%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27312%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27378%27%20y%3D%2736%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%2748%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27114%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5d623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27246%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27312%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27378%27%20y%3D%2768%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%2748%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5d623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27114%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27246%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27312%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27378%27%20y%3D%27100%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%2748%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27114%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27180%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27246%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27312%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.92%27%2F%3E%3Crect%20x%3D%27378%27%20y%3D%27132%27%20width%3D%2760%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%23f5d623%27%20opacity%3D%27.92%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27262%27%20r%3D%279%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27276%27%20r%3D%277.0%27%20fill%3D%27%23fff%27%20opacity%3D%270.35%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27288%27%20r%3D%275.4%27%20fill%3D%27%23fff%27%20opacity%3D%270.24999999999999997%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27298%27%20r%3D%273.8%27%20fill%3D%27%23fff%27%20opacity%3D%270.14999999999999997%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EIdle%20Breakout%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/idle-breakout", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:70, slug:"duck-life", title:"Duck Life", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Duck Life — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/duck-life",
+    thumbnail:"https://img.rocketgames.io/big/games/d/duck-life/duck-life.c8dea1.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/duck-life", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:71, slug:"paper-minecraft", title:"Paper Minecraft", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Paper Minecraft — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/paper-minecraft",
+    thumbnail:"https://img.rocketgames.io/card/games/p/paper-minecraft/paper-minecraft.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/paper-minecraft", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:72, slug:"elastic-man", title:"Elastic Man", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Elastic Man — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/elastic-man",
+    thumbnail:"https://img.rocketgames.io/big/games/e/elastic-man/elastic-man.4ad3ba.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/elastic-man", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:73, slug:"tomb-of-the-mask", title:"Tomb of the Mask", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Tomb of the Mask — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/tomb-of-the-mask",
+    thumbnail:"https://img.rocketgames.io/big/games/t/tomb-of-the-mask/tomb-of-the-mask.7d4361.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/tomb-of-the-mask", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:74, slug:"sports-heads-football", title:"Sports Heads Football", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Sports Heads Football الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/sports-heads-football",
+    thumbnail:"https://img.rocketgames.io/big/games/s/sports-heads-football/sports-heads-football.b340a4.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/sports-heads-football", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:75, slug:"sports-heads-football-championship", title:"Sports Heads Football Championship", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Sports Heads Football Championship الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/sports-heads-football-championship",
+    thumbnail:"https://img.rocketgames.io/big/games/s/sports-heads-football-championship/sports-heads-football-championship.cc146f.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/sports-heads-football-championship", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:76, slug:"sports-heads-basketball", title:"Sports Heads Basketball", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Sports Heads Basketball الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/sports-heads-basketball",
+    thumbnail:"https://img.rocketgames.io/big/games/s/sports-heads-basketball/sports-heads-basketball.6d1246.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/sports-heads-basketball", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:77, slug:"sports-heads-tennis", title:"Sports Heads Tennis", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Sports Heads Tennis الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/sports-heads-tennis",
+    thumbnail:"https://img.rocketgames.io/big/games/s/sports-heads-tennis/sports-heads-tennis.f8ac65.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/sports-heads-tennis", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:78, slug:"ragdoll-archers", title:"Ragdoll Archers", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Ragdoll Archers — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/ragdoll-archers",
+    thumbnail:"https://img.rocketgames.io/big/games/r/ragdoll-archers/archery-ragdoll.862209.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/ragdoll-archers", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:79, slug:"get-yoked", title:"Get Yoked", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Get Yoked — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/get-yoked",
+    thumbnail:"https://img.rocketgames.io/big/games/g/get-yoked/get-yoked.c0ab40.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/get-yoked", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:80, slug:"speed-stars", title:"Speed Stars", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Speed Stars — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/speed-stars",
+    thumbnail:"https://img.rocketgames.io/big/games/s/speed-stars/speed-stars.a0c80f.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/speed-stars", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:81, slug:"slow-roads-io", title:"Slow Roads io", category:"racing", tags:["سباق", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Slow Roads io — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/slow-roads-io",
+    thumbnail:"https://img.rocketgames.io/big/games/s/slow-roads-io/slow-roads-io.adda0e.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/slow-roads-io", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:82, slug:"crazy-cattle-3d", title:"Crazy Cattle 3D", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Crazy Cattle 3D — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/crazy-cattle-3d",
+    thumbnail:"https://img.rocketgames.io/big/games/c/crazy-cattle-3d/crazy-cattle-3d.e9cd6a.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/crazy-cattle-3d", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:83, slug:"backyard-baseball", title:"Backyard Baseball", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Backyard Baseball الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/backyard-baseball",
+    thumbnail:"https://img.rocketgames.io/big/games/b/backyard-baseball/backyard-baseball.ac00e1.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/backyard-baseball", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:84, slug:"super-liquid-soccer", title:"Super Liquid Soccer", category:"sports", tags:["رياضة", "Rocket Games"],
+    desc:"شارك في مباريات Super Liquid Soccer الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/super-liquid-soccer",
+    thumbnail:"https://img.rocketgames.io/big/games/s/super-liquid-soccer/super-liquid-soccer.b343c1.png",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/super-liquid-soccer", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:85, slug:"airplane-simulator", title:"Airplane Simulator", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Airplane Simulator — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/airplane-simulator",
+    thumbnail:"https://img.rocketgames.io/big/games/a/airplane-simulator/airplane-simulator.7dcae0.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/airplane-simulator", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:86, slug:"paper-flight", title:"Paper Flight", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Paper Flight — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/paper-flight",
+    thumbnail:"https://img.rocketgames.io/big/games/p/paper-flight/paper-flight.a2f2a0.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/paper-flight", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:87, slug:"paper-flight-2", title:"Paper Flight 2", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Paper Flight 2 — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/paper-flight-2",
+    thumbnail:"https://img.rocketgames.io/big/games/p/paper-flight-2/paper-flight-2.fde8fb.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/paper-flight-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:88, slug:"famidash", title:"Famidash", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Famidash — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/famidash",
+    thumbnail:"https://img.rocketgames.io/big/games/f/famidash/famidash.3d823c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/famidash", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:89, slug:"roblox-clicker", title:"Roblox Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Roblox Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/roblox-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2333101a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23110408%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Crect%20x%3D%27195%27%20y%3D%2766%27%20width%3D%2790%27%20height%3D%2776%27%20rx%3D%2712%27%20fill%3D%27%23f5cd30%27%2F%3E%3Crect%20x%3D%27213%27%20y%3D%2792%27%20width%3D%2711%27%20height%3D%2717%27%20rx%3D%272%27%20fill%3D%27%2320242c%27%2F%3E%3Crect%20x%3D%27248%27%20y%3D%2792%27%20width%3D%2711%27%20height%3D%2717%27%20rx%3D%272%27%20fill%3D%27%2320242c%27%2F%3E%3Cpath%20d%3D%27M220%2C122%20q20%2C15%2040%2C0%27%20stroke%3D%27%2320242c%27%20stroke-width%3D%275%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Crect%20x%3D%27185%27%20y%3D%27146%27%20width%3D%27110%27%20height%3D%2782%27%20rx%3D%278%27%20fill%3D%27%233b6fd4%27%2F%3E%3Crect%20x%3D%27157%27%20y%3D%27150%27%20width%3D%2724%27%20height%3D%2772%27%20rx%3D%278%27%20fill%3D%27%23f5cd30%27%2F%3E%3Crect%20x%3D%27299%27%20y%3D%27150%27%20width%3D%2724%27%20height%3D%2772%27%20rx%3D%278%27%20fill%3D%27%23f5cd30%27%2F%3E%3Crect%20x%3D%27193%27%20y%3D%27230%27%20width%3D%2742%27%20height%3D%2762%27%20rx%3D%278%27%20fill%3D%27%232ecc71%27%2F%3E%3Crect%20x%3D%27247%27%20y%3D%27230%27%20width%3D%2742%27%20height%3D%2762%27%20rx%3D%278%27%20fill%3D%27%232ecc71%27%2F%3E%3Crect%20x%3D%2785%27%20y%3D%27120%27%20width%3D%2734%27%20height%3D%2734%27%20rx%3D%276%27%20fill%3D%27%233b6fd4%27%20opacity%3D%27.8%27%20transform%3D%27rotate%28-14%20102%20137%29%27%2F%3E%3Crect%20x%3D%27372%27%20y%3D%27170%27%20width%3D%2728%27%20height%3D%2728%27%20rx%3D%275%27%20fill%3D%27%23f5cd30%27%20opacity%3D%27.8%27%20transform%3D%27rotate%2812%20386%20184%29%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3ERoblox%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/roblox-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:90, slug:"tag", title:"Tag", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Tag — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/tag",
+    thumbnail:"https://img.rocketgames.io/big/games/t/tag/tag.e9adb4.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/tag", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:91, slug:"blob-opera", title:"Blob Opera", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Blob Opera — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/blob-opera",
+    thumbnail:"https://img.rocketgames.io/big/games/b/blob-opera/blob-opera.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/blob-opera", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:92, slug:"theme-hotel", title:"Theme Hotel", category:"strategy", tags:["إستراتيجية", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في Theme Hotel — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/theme-hotel",
+    thumbnail:"https://img.rocketgames.io/big/games/t/theme-hotel/theme-hotel.b7af4e.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/theme-hotel", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:93, slug:"flappy-dunk", title:"Flappy Dunk", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Flappy Dunk — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/flappy-dunk",
+    thumbnail:"https://img.rocketgames.io/big/games/f/flappy-dunk/flappy-dunk.0d1167.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/flappy-dunk", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:94, slug:"candy-clicker-2", title:"Candy Clicker 2", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Candy Clicker 2 — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/candy-clicker-2",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2338102e%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23150718%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2780%27%20r%3D%2734%27%20fill%3D%27%23ff8fab%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27390%27%20cy%3D%2770%27%20r%3D%2726%27%20fill%3D%27%23ffd166%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27370%27%20cy%3D%27250%27%20r%3D%2730%27%20fill%3D%27%2306d6a0%27%20opacity%3D%27.45%27%2F%3E%3Cpolygon%20points%3D%27160%2C160%2092%2C108%20104%2C160%2092%2C212%27%20fill%3D%27%23e63946%27%2F%3E%3Cpolygon%20points%3D%27320%2C160%20388%2C108%20376%2C160%20388%2C212%27%20fill%3D%27%23e63946%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27160%27%20r%3D%2782%27%20fill%3D%27%23ff4d6d%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27160%27%20rx%3D%2782%27%20ry%3D%2726%27%20fill%3D%27%23fff%27%20opacity%3D%27.22%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27160%27%20rx%3D%2726%27%20ry%3D%2782%27%20fill%3D%27%23fff%27%20opacity%3D%27.18%27%2F%3E%3Cellipse%20cx%3D%27212%27%20cy%3D%27126%27%20rx%3D%2724%27%20ry%3D%2712%27%20fill%3D%27%23fff%27%20opacity%3D%27.4%27%20transform%3D%27rotate%28-28%20212%20126%29%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3ECandy%20Clicker%202%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/candy-clicker-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:95, slug:"candy-clicker", title:"Candy Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Candy Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/candy-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2338102e%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23150718%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2780%27%20r%3D%2734%27%20fill%3D%27%23ff8fab%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27390%27%20cy%3D%2770%27%20r%3D%2726%27%20fill%3D%27%23ffd166%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27370%27%20cy%3D%27250%27%20r%3D%2730%27%20fill%3D%27%2306d6a0%27%20opacity%3D%27.45%27%2F%3E%3Cpolygon%20points%3D%27160%2C160%2092%2C108%20104%2C160%2092%2C212%27%20fill%3D%27%23e63946%27%2F%3E%3Cpolygon%20points%3D%27320%2C160%20388%2C108%20376%2C160%20388%2C212%27%20fill%3D%27%23e63946%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27160%27%20r%3D%2782%27%20fill%3D%27%23ff4d6d%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27160%27%20rx%3D%2782%27%20ry%3D%2726%27%20fill%3D%27%23fff%27%20opacity%3D%27.22%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27160%27%20rx%3D%2726%27%20ry%3D%2782%27%20fill%3D%27%23fff%27%20opacity%3D%27.18%27%2F%3E%3Cellipse%20cx%3D%27212%27%20cy%3D%27126%27%20rx%3D%2724%27%20ry%3D%2712%27%20fill%3D%27%23fff%27%20opacity%3D%27.4%27%20transform%3D%27rotate%28-28%20212%20126%29%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3ECandy%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/candy-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:96, slug:"escaping-the-prison", title:"Escaping the Prison", category:"action", tags:["أكشن", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Escaping the Prison — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/escaping-the-prison",
+    thumbnail:"https://img.rocketgames.io/big/games/e/escaping-the-prison/escaping-the-prison.ecfcf8.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/escaping-the-prison", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:97, slug:"cluster-rush", title:"Cluster Rush", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Cluster Rush — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/cluster-rush",
+    thumbnail:"https://img.rocketgames.io/big/games/c/cluster-rush/cluster-rush.5c9f51.png",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/cluster-rush", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:98, slug:"duck-duck-clicker", title:"Duck Duck Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Duck Duck Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/duck-duck-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230c332c%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23051310%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27272%27%20rx%3D%27175%27%20ry%3D%2724%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.22%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27272%27%20rx%3D%27120%27%20ry%3D%2714%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.28%27%2F%3E%3Cellipse%20cx%3D%27232%27%20cy%3D%27195%27%20rx%3D%2796%27%20ry%3D%2764%27%20fill%3D%27%23ffd93b%27%2F%3E%3Cpath%20d%3D%27M170%2C200%20a60%2C38%200%200%200%20105%2C15%27%20fill%3D%27%23f0b90b%27%2F%3E%3Ccircle%20cx%3D%27308%27%20cy%3D%27118%27%20r%3D%2748%27%20fill%3D%27%23ffd93b%27%2F%3E%3Cpolygon%20points%3D%27346%2C108%20402%2C120%20346%2C136%27%20fill%3D%27%23ff9f1c%27%2F%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%27106%27%20r%3D%277%27%20fill%3D%27%231b1b1b%27%2F%3E%3Ccircle%20cx%3D%27322%27%20cy%3D%27103%27%20r%3D%272.2%27%20fill%3D%27%23fff%27%2F%3E%3Ctext%20x%3D%2795%27%20y%3D%2790%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%232ecc71%27%3E%2B1%3C%2Ftext%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EDuck%20Duck%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/duck-duck-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:99, slug:"duck-duck-clicker-3d", title:"Duck Duck Clicker 3D", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Duck Duck Clicker 3D — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/duck-duck-clicker-3d",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230c332c%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23051310%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27272%27%20rx%3D%27175%27%20ry%3D%2724%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.22%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27272%27%20rx%3D%27120%27%20ry%3D%2714%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.28%27%2F%3E%3Cellipse%20cx%3D%27232%27%20cy%3D%27195%27%20rx%3D%2796%27%20ry%3D%2764%27%20fill%3D%27%23ffd93b%27%2F%3E%3Cpath%20d%3D%27M170%2C200%20a60%2C38%200%200%200%20105%2C15%27%20fill%3D%27%23f0b90b%27%2F%3E%3Ccircle%20cx%3D%27308%27%20cy%3D%27118%27%20r%3D%2748%27%20fill%3D%27%23ffd93b%27%2F%3E%3Cpolygon%20points%3D%27346%2C108%20402%2C120%20346%2C136%27%20fill%3D%27%23ff9f1c%27%2F%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%27106%27%20r%3D%277%27%20fill%3D%27%231b1b1b%27%2F%3E%3Ccircle%20cx%3D%27322%27%20cy%3D%27103%27%20r%3D%272.2%27%20fill%3D%27%23fff%27%2F%3E%3Ctext%20x%3D%2795%27%20y%3D%2790%27%20font-family%3D%27Arial%27%20font-size%3D%2726%27%20font-weight%3D%27900%27%20fill%3D%27%232ecc71%27%3E%2B1%3C%2Ftext%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EDuck%20Clicker%203D%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/duck-duck-clicker-3d", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:100, slug:"whopper-clicker", title:"Whopper Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Whopper Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/whopper-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232f1c10%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23130a05%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27308%27%20rx%3D%27160%27%20ry%3D%2718%27%20fill%3D%27rgba%280%2C0%2C0%2C.4%29%27%2F%3E%3Crect%20x%3D%27152%27%20y%3D%27250%27%20width%3D%27176%27%20height%3D%2732%27%20rx%3D%2715%27%20fill%3D%27%23e0a04e%27%2F%3E%3Crect%20x%3D%27146%27%20y%3D%27230%27%20width%3D%27188%27%20height%3D%2720%27%20rx%3D%2710%27%20fill%3D%27%235a3a22%27%2F%3E%3Crect%20x%3D%27152%27%20y%3D%27212%27%20width%3D%27176%27%20height%3D%2716%27%20rx%3D%276%27%20fill%3D%27%23ffb830%27%2F%3E%3Cpath%20d%3D%27M152%2C214%20l14%2C16%2014%2C-14%2014%2C14%2014%2C-14%2014%2C14%2014%2C-14%2014%2C14%2014%2C-14%2014%2C14%2014%2C-14%2014%2C14%27%20stroke%3D%27%237bc95e%27%20stroke-width%3D%279%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M152%2C208%20a88%2C54%200%200%201%20176%2C0%20z%27%20fill%3D%27%23e8a958%27%2F%3E%3Cellipse%20cx%3D%27200%27%20cy%3D%27168%27%20rx%3D%275%27%20ry%3D%273%27%20fill%3D%27%23fff2cc%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27158%27%20rx%3D%275%27%20ry%3D%273%27%20fill%3D%27%23fff2cc%27%2F%3E%3Cellipse%20cx%3D%27280%27%20cy%3D%27168%27%20rx%3D%275%27%20ry%3D%273%27%20fill%3D%27%23fff2cc%27%2F%3E%3Cellipse%20cx%3D%27220%27%20cy%3D%27182%27%20rx%3D%275%27%20ry%3D%273%27%20fill%3D%27%23fff2cc%27%2F%3E%3Cellipse%20cx%3D%27260%27%20cy%3D%27182%27%20rx%3D%275%27%20ry%3D%273%27%20fill%3D%27%23fff2cc%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EWhopper%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/whopper-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:101, slug:"spacebar-clicker", title:"Spacebar Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Spacebar Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/spacebar-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23221a3a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a0d13%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27315%27%20rx%3D%27210%27%20ry%3D%2720%27%20fill%3D%27rgba%28124%2C92%2C255%2C.12%29%27%2F%3E%3Crect%20x%3D%2745%27%20y%3D%27150%27%20width%3D%27390%27%20height%3D%27152%27%20rx%3D%2716%27%20fill%3D%27%23202a40%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.09%29%27%2F%3E%3Crect%20x%3D%2757%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27149%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27195%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27241%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27287%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27333%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27379%27%20y%3D%27162%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%2757%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27103%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27149%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27195%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27241%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27287%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27333%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%27379%27%20y%3D%27204%27%20width%3D%2738%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%232b3752%27%20stroke%3D%27rgba%28255%2C255%2C255%2C.07%29%27%2F%3E%3Crect%20x%3D%2795%27%20y%3D%27248%27%20width%3D%27290%27%20height%3D%2740%27%20rx%3D%2710%27%20fill%3D%27%237c5cff%27%20filter%3D%27url%28%23gl%29%27%2F%3E%3Ctext%20x%3D%27240%27%20y%3D%27274%27%20font-family%3D%27Arial%27%20font-size%3D%2715%27%20font-weight%3D%27900%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%20letter-spacing%3D%276%27%3ESPACE%3C%2Ftext%3E%3Ctext%20x%3D%2795%27%20y%3D%2795%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20font-weight%3D%27900%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.9%27%3E%2B1%3C%2Ftext%3E%3Ctext%20x%3D%27360%27%20y%3D%2780%27%20font-family%3D%27Arial%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.9%27%3E%2B12%3C%2Ftext%3E%3Ctext%20x%3D%27390%27%20y%3D%27130%27%20font-family%3D%27Arial%27%20font-size%3D%2717%27%20font-weight%3D%27900%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.85%27%3E%2B7%3C%2Ftext%3E%3Cpolygon%20points%3D%27300%2C205%20300%2C235%20308%2C226%20322%2C240%20330%2C232%20316%2C218%20328%2C212%27%20fill%3D%27%23fff%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3ESpacebar%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/spacebar-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:102, slug:"planet-clicker", title:"Planet Clicker", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Planet Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/planet-clicker",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23101a3d%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2305070c%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%2770%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%20opacity%3D%27.8%27%2F%3E%3Ccircle%20cx%3D%27180%27%20cy%3D%2745%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%2760%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%20opacity%3D%27.8%27%2F%3E%3Ccircle%20cx%3D%27410%27%20cy%3D%27120%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%27.6%27%2F%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%27180%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27430%27%20cy%3D%27220%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27260%27%20r%3D%272%27%20fill%3D%27%23fff%27%20opacity%3D%27.5%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27160%27%20r%3D%2792%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.18%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27160%27%20r%3D%2770%27%20fill%3D%27%2326c6da%27%2F%3E%3Cpath%20d%3D%27M185%2C130%20a70%2C70%200%200%201%2060%2C-38%27%20stroke%3D%27%237c5cff%27%20stroke-width%3D%2716%27%20fill%3D%27none%27%20opacity%3D%27.55%27%20stroke-linecap%3D%27round%27%2F%3E%3Cellipse%20cx%3D%27240%27%20cy%3D%27160%27%20rx%3D%27118%27%20ry%3D%2726%27%20fill%3D%27none%27%20stroke%3D%27%238ab4ff%27%20stroke-width%3D%276%27%20opacity%3D%27.65%27%20transform%3D%27rotate%28-16%20240%20160%29%27%2F%3E%3Ccircle%20cx%3D%27352%27%20cy%3D%2792%27%20r%3D%2713%27%20fill%3D%27%23cfd6e4%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EPlanet%20Clicker%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/planet-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:103, slug:"tomb-runner", title:"Tomb Runner", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Tomb Runner — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/tomb-runner",
+    thumbnail:"https://img.rocketgames.io/big/games/t/tomb-runner/tomb-runner.ee6ce6.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/tomb-runner", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:104, slug:"blocke-blast", title:"Blocke Blast", category:"casual", tags:["كاجوال", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Blocke Blast — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/blocke-blast",
+    thumbnail:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27360%27%20viewBox%3D%270%200%20480%20360%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23131a3f%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2306081a%27%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%27gl%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%270%27%20stdDeviation%3D%2710%27%20flood-color%3D%27%237c5cff%27%20flood-opacity%3D%27.55%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%27480%27%20height%3D%27360%27%20fill%3D%27url%28%23bg%29%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%27150%27%20r%3D%2795%27%20fill%3D%27%23fff%27%20opacity%3D%27.07%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%2762%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-12%2098%2088%29%27%2F%3E%3Crect%20x%3D%27142%27%20y%3D%2762%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.9%27%20transform%3D%27rotate%281%20168%2088%29%27%2F%3E%3Crect%20x%3D%27212%27%20y%3D%2762%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-10%20238%2088%29%27%2F%3E%3Crect%20x%3D%27282%27%20y%3D%2762%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.9%27%20transform%3D%27rotate%283%20308%2088%29%27%2F%3E%3Crect%20x%3D%27352%27%20y%3D%2762%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-8%20378%2088%29%27%2F%3E%3Crect%20x%3D%2790%27%20y%3D%27138%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.9%27%20transform%3D%27rotate%285%20116%20164%29%27%2F%3E%3Crect%20x%3D%27160%27%20y%3D%27138%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-6%20186%20164%29%27%2F%3E%3Crect%20x%3D%27230%27%20y%3D%27138%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.9%27%20transform%3D%27rotate%287%20256%20164%29%27%2F%3E%3Crect%20x%3D%27300%27%20y%3D%27138%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-4%20326%20164%29%27%2F%3E%3Crect%20x%3D%27370%27%20y%3D%27138%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.9%27%20transform%3D%27rotate%289%20396%20164%29%27%2F%3E%3Crect%20x%3D%2772%27%20y%3D%27214%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23ef5350%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-2%2098%20240%29%27%2F%3E%3Crect%20x%3D%27142%27%20y%3D%27214%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%2326c6da%27%20opacity%3D%27.9%27%20transform%3D%27rotate%2811%20168%20240%29%27%2F%3E%3Crect%20x%3D%27212%27%20y%3D%27214%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%232ecc71%27%20opacity%3D%27.9%27%20transform%3D%27rotate%280%20238%20240%29%27%2F%3E%3Crect%20x%3D%27282%27%20y%3D%27214%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%23f5a623%27%20opacity%3D%27.9%27%20transform%3D%27rotate%28-11%20308%20240%29%27%2F%3E%3Crect%20x%3D%27352%27%20y%3D%27214%27%20width%3D%2752%27%20height%3D%2752%27%20rx%3D%2710%27%20fill%3D%27%237c5cff%27%20opacity%3D%27.9%27%20transform%3D%27rotate%282%20378%20240%29%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27330%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27rgba%28255%2C255%2C255%2C.92%29%27%3EBlocke%20Blast%3C%2Ftext%3E%3C%2Fsvg%3E",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/blocke-blast", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:105, slug:"ballistic-chickens", title:"Ballistic Chickens", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Ballistic Chickens — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/ballistic-chickens",
+    thumbnail:"https://img.rocketgames.io/big/games/b/ballistic-chickens/ballistic-chickens.98156c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/ballistic-chickens", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:106, slug:"ballistic-chickens-2", title:"Ballistic Chickens 2", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Ballistic Chickens 2 — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/ballistic-chickens-2",
+    thumbnail:"https://img.rocketgames.io/big/games/b/ballistic-chickens-2/ballistic-chickens-2.481569.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/ballistic-chickens-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:107, slug:"rolly-vortex", title:"Rolly Vortex", category:"skill", tags:["مهارة", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Rolly Vortex — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/rolly-vortex",
+    thumbnail:"https://img.rocketgames.io/big/games/r/rolly-vortex/rolly-vortex.b7555e.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/rolly-vortex", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:108, slug:"pico-park", title:"Pico Park", category:"puzzle", tags:["ألغاز", "Rocket Games"],
+    desc:"شغّل عقلك وحُل تحديات Pico Park الذكية في لعبة ألغاز تزداد إدمانًا مع كل مستوى.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-22", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/pico-park",
+    thumbnail:"https://img.rocketgames.io/big/games/p/pico-park/pico-park.3c7753.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/pico-park", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-22", type:'iframe' } },
+  { id:109, slug:"hazmob-fps", title:"Hazmob FPS", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Hazmob FPS — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/hazmob-fps",
+    thumbnail:"https://img.rocketgames.io/icon/games/h/hazmob-fps/hazmob-fps.1d3e1c.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/hazmob-fps", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:110, slug:"temple-run-2", title:"Temple Run 2", category:"arcade", tags:["arcade", "Rocket Games"],
+    desc:"عش أجواء الأركيد الكلاسيكية مع Temple Run 2 — بسيطة، سريعة، ومرحة بلا حدود.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/temple-run-2",
+    thumbnail:"https://img.rocketgames.io/icon/games/t/temple-run-2/temple-run-2.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/temple-run-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:111, slug:"granny-2", title:"Granny 2", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Granny 2 — هل أنت مستعد؟",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/granny-2",
+    thumbnail:"https://img.rocketgames.io/icon/games/g/granny-2/granny-2.4f9c19.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/granny-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:112, slug:"obby-iq-escape-from-the-laboratory", title:"Obby: IQ Escape from the Laboratory", category:"skill", tags:["skill", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Obby: IQ Escape from the Laboratory — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/obby-iq-escape-from-the-laboratory",
+    thumbnail:"https://img.rocketgames.io/icon/games/o/obby-iq-escape-from-the-laboratory/obby-iq-escape-from-the-laboratory.cbe281.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/obby-iq-escape-from-the-laboratory", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:113, slug:"basketball-stars-2026", title:"Basketball Stars 2026", category:"sports", tags:["sports", "Rocket Games"],
+    desc:"شارك في مباريات Basketball Stars 2026 الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/basketball-stars-2026",
+    thumbnail:"https://img.rocketgames.io/icon/games/b/basketball-stars-2026/basketball-stars-2026.ae57ba.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/basketball-stars-2026", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:114, slug:"football-legends-2026", title:"Football Legends 2026", category:"sports", tags:["sports", "Rocket Games"],
+    desc:"شارك في مباريات Football Legends 2026 الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/football-legends-2026",
+    thumbnail:"https://img.rocketgames.io/icon/games/f/football-legends-2026/football-legends-2026.f3482d.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/football-legends-2026", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:115, slug:"elytra", title:"Elytra", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Elytra — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/elytra",
+    thumbnail:"https://img.rocketgames.io/icon/games/e/elytra/elytra.886733.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/elytra", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:116, slug:"superhex-io", title:"Superhex.io", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Superhex.io — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/superhex-io",
+    thumbnail:"https://img.rocketgames.io/icon/games/s/superhex-io/superhex-io.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/superhex-io", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:117, slug:"missile-dude-rpg", title:"Missile Dude RPG", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Missile Dude RPG — هل أنت مستعد؟",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/missile-dude-rpg",
+    thumbnail:"https://img.rocketgames.io/icon/games/m/missile-dude-rpg/missile-dude-rpg.bebd37.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/missile-dude-rpg", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:118, slug:"turbo-moto-racer", title:"Turbo Moto Racer", category:"racing", tags:["racing", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Turbo Moto Racer — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/turbo-moto-racer",
+    thumbnail:"https://img.rocketgames.io/icon/games/t/turbo-moto-racer/turbo-moto-racer.97c226.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/turbo-moto-racer", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:119, slug:"anime-fighters-cr-sasuke", title:"Anime Fighters CR Sasuke", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Anime Fighters CR Sasuke — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/anime-fighters-cr-sasuke",
+    thumbnail:"https://img.rocketgames.io/icon/games/a/anime-fighters-cr-sasuke/anime-fighters-cr-sasuke.6a6c9f.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/anime-fighters-cr-sasuke", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:120, slug:"fairy-tail-vs-one-piece-2-0", title:"Fairy Tail vs One Piece 2.0", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Fairy Tail vs One Piece 2.0 — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fairy-tail-vs-one-piece-2-0",
+    thumbnail:"https://img.rocketgames.io/icon/games/f/fairy-tail-vs-one-piece-2-0/fairy-tail-vs-one-piece-2-0.c865e9.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fairy-tail-vs-one-piece-2-0", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:121, slug:"dragon-ball-z-vs-cr-vegeta", title:"Dragon Ball Z vs CR Vegeta", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Dragon Ball Z vs CR Vegeta — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/dragon-ball-z-vs-cr-vegeta",
+    thumbnail:"https://img.rocketgames.io/icon/games/d/dragon-ball-z-vs-cr-vegeta/dragon-ball-z-vs-cr-vegeta.7ba63f.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/dragon-ball-z-vs-cr-vegeta", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:122, slug:"red-ball-4", title:"Red Ball 4", category:"skill", tags:["skill", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Red Ball 4 — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/red-ball-4",
+    thumbnail:"https://img.rocketgames.io/icon/games/r/red-ball-4/red-ball-4.9cc975.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/red-ball-4", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:123, slug:"mega-ramp-stunt", title:"Mega Ramp Stunt", category:"racing", tags:["racing", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Mega Ramp Stunt — قيادة وسباقات لا تهدأ.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/mega-ramp-stunt",
+    thumbnail:"https://img.rocketgames.io/card/games/m/mega-ramp-stunt/mega-ramp-stunt.15bdff.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/mega-ramp-stunt", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:124, slug:"magic-tiles-3", title:"Magic Tiles 3", category:"skill", tags:["skill", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Magic Tiles 3 — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/magic-tiles-3",
+    thumbnail:"https://img.rocketgames.io/card/games/m/magic-tiles-3/magic-tiles-3.e6ef0f.png",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/magic-tiles-3", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:125, slug:"super-smash-flash-2", title:"Super Smash Flash 2", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Super Smash Flash 2 — هل أنت مستعد؟",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/super-smash-flash-2",
+    thumbnail:"https://img.rocketgames.io/card/games/s/super-smash-flash-2/super-smash-flash-2.35e219.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/super-smash-flash-2", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:126, slug:"football-legends-2021", title:"Football Legends 2021", category:"sports", tags:["sports", "Rocket Games"],
+    desc:"شارك في مباريات Football Legends 2021 الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/football-legends-2021",
+    thumbnail:"https://img.rocketgames.io/card/games/f/football-legends-2021/football-legends-2021.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/football-legends-2021", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:127, slug:"rocket-goal-io", title:"Rocket Goal io", category:"sports", tags:["sports", "Rocket Games"],
+    desc:"شارك في مباريات Rocket Goal io الحماسية وسجّل أهداف الفوز في لعبة رياضية سريعة وممتعة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/rocket-goal-io",
+    thumbnail:"https://img.rocketgames.io/card/games/r/rocket-goal-io/rocket-goal-io.925781.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/rocket-goal-io", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:128, slug:"get-the-supercar", title:"Get the Supercar!", category:"racing", tags:["racing", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Get the Supercar! — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/get-the-supercar",
+    thumbnail:"https://img.rocketgames.io/card/games/g/get-the-supercar/get-the-supercar.f42b45.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/get-the-supercar", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:129, slug:"mergest-kingdom", title:"Mergest Kingdom", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Mergest Kingdom — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/mergest-kingdom",
+    thumbnail:"https://img.rocketgames.io/card/games/m/mergest-kingdom/mergest-kingdom.4ee7d2.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/mergest-kingdom", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:130, slug:"italian-animal-alchemy-open-all-brainrot", title:"Italian Animal Alchemy: Open All Brainrot", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Italian Animal Alchemy: Open All Brainrot — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/italian-animal-alchemy-open-all-brainrot",
+    thumbnail:"https://img.rocketgames.io/card/games/i/italian-animal-alchemy-open-all-brainrot/italian-animal-alchemy-open-all-brainrot.85110a.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/italian-animal-alchemy-open-all-brainrot", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:131, slug:"bombardino-crocodilo-clicker", title:"Bombardino Crocodilo Clicker", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Bombardino Crocodilo Clicker — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/bombardino-crocodilo-clicker",
+    thumbnail:"https://img.rocketgames.io/card/games/b/bombardino-crocodilo-clicker/bombardino-crocodilo-clicker.60795e.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/bombardino-crocodilo-clicker", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:132, slug:"stick-battle-fight-for-freedom", title:"Stick Battle: Fight for Freedom", category:"action", tags:["action", "Rocket Games"],
+    desc:"انغمس في مغامرة أكشن مليئة بالإثارة والتحديات في Stick Battle: Fight for Freedom — هل أنت مستعد؟",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/stick-battle-fight-for-freedom",
+    thumbnail:"https://img.rocketgames.io/card/games/s/stick-battle-fight-for-freedom/stick-battle-fight-for-freedom.6c03c0.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/stick-battle-fight-for-freedom", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:133, slug:"paperwar-io", title:"PaperWar io", category:"strategy", tags:["strategy", "Rocket Games"],
+    desc:"خطط بذكاء وطوّر قواك خطوة بخطوة لتنتصر في PaperWar io — تحدي استراتيجي حقيقي.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/paperwar-io",
+    thumbnail:"https://img.rocketgames.io/card/games/p/paperwar-io/paperwar-io.17ae29.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/paperwar-io", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:134, slug:"mega-lamba-ramp", title:"Mega Lamba Ramp", category:"racing", tags:["racing", "Rocket Games"],
+    desc:"انطلق بأقصى سرعة ونفّذ حركات مذهلة في Mega Lamba Ramp — قيادة وسباقات لا تهدأ.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/mega-lamba-ramp",
+    thumbnail:"https://img.rocketgames.io/card/games/m/mega-lamba-ramp/mega-lamba-ramp.f10c83.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/mega-lamba-ramp", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:135, slug:"mine-3d-craft", title:"Mine 3D Craft", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Mine 3D Craft — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:true, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/mine-3d-craft",
+    thumbnail:"https://img.rocketgames.io/card/games/m/mine-3d-craft/mine-3d-craft.c64049.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/mine-3d-craft", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:136, slug:"among-us-online-edition", title:"Among Us Online Edition", category:"casual", tags:["casual", "Rocket Games"],
+    desc:"استمتع بأوقات مرحة مع Among Us Online Edition — لعبة خفيفة تناسب جميع الأعمار.",
+    featured:false, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/among-us-online-edition",
+    thumbnail:"https://img.rocketgames.io/card/games/a/among-us-online-edition/among-us-online-edition.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/among-us-online-edition", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:137, slug:"fruit-ninja", title:"Fruit Ninja", category:"skill", tags:["skill", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Fruit Ninja — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:false, trending:false, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/fruit-ninja",
+    thumbnail:"https://img.rocketgames.io/card/games/f/fruit-ninja/fruit-ninja.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/fruit-ninja", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+  { id:138, slug:"climb-and-jump-obby-tower", title:"Climb and Jump - Obby Tower", category:"skill", tags:["skill", "Rocket Games"],
+    desc:"اختبر دقتك وسرعة ردود أفعالك في Climb and Jump - Obby Tower — لعبة مهارات تتحدى حدودك في كل محاولة.",
+    featured:true, trending:true, multiplayer:false, addedAt:"2026-09-26", type:'iframe',
+    gameUrl:"https://www.rocketgames.io/embed/climb-and-jump-obby-tower",
+    thumbnail:"https://img.rocketgames.io/card/games/c/climb-and-jump-obby-tower/climb-and-jump-obby-tower.5204dc.jpg",
+    rights:{ sourceUrl:"https://www.rocketgames.io/game/climb-and-jump-obby-tower", developer:"Rocket Games", licenseName:"Rocket Games Embed", licenseUrl:"https://www.rocketgames.io", embedAllowed:true, attributionRequired:true, attributionText:"اللعبة حقيقية وتعمل مباشرة داخل المنصة عبر مصدر Rocket Games الرسمي", verified:true, verificationDate:"2026-09-26", type:'iframe' } },
+];
+
+
+/* ---------- فلترة الألعاب: نستبعد أي لعبة ناقصها الاسم أو رابط التشغيل أو الصورة ---------- */
+const __validGame = g => {
+  if(!g || !g.title || !g.title.trim()) return false;
+  if(!g.gameUrl || !/^https:\/\/[\w.-]+\.\w{2,}\/\S+$/i.test(g.gameUrl)) return false;
+  if(!g.thumbnail || !/^(https:\/\/[\w.-]+\.\w{2,}\/\S+|data:image\/svg\+xml)/i.test(g.thumbnail)) return false;
+  return true;
+};
+const __removed = GAMES.filter(g=>!__validGame(g)).map(g=>g.slug);
+if(__removed.length) console.warn('[AAM] تم استبعاد ألعاب ناقصة البيانات:', __removed);
+GAMES = GAMES.filter(__validGame);
+/* ----------------------------------------------------------------------------------------- */
+
+/* ---------- Thumbnails (original generated art — owned by AAM) ---------- */
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+function thumbURI(g){
+  const cat=CATEGORIES.find(c=>c.id===g.category)||CATEGORIES[0];
+  const h=cat.hue, h2=(h+60)%360, r=hashStr(g.slug);
+  const shapes=[
+    `<circle cx="${120+(r%160)}" cy="${70+(r%90)}" r="46" fill="hsl(${h2},70%,55%,.30)"/>`,
+    `<rect x="${30+(r%200)}" y="${100+(r%60)}" width="90" height="90" rx="20" fill="hsl(${h},80%,60%,.22)" transform="rotate(${(r%40)-20} 200 120)"/>`,
+    `<path d="M0 ${150+(r%50)} Q 160 ${60+(r%80)} 480 ${140+(r%40)} V 360 H 0 Z" fill="hsl(${h},75%,50%,.14)"/>`,
+  ].join('');
+  const initial=g.title.trim()[0]||'A';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="hsl(${h},60%,16%)"/><stop offset="1" stop-color="hsl(${h2},55%,10%)"/></linearGradient></defs>
+  <rect width="480" height="360" fill="url(#g)"/>${shapes}
+  <text x="434" y="330" font-family="Arial" font-size="190" font-weight="900" fill="hsl(${h},80%,72%,.16)" text-anchor="end">${initial}</text>
+  <text x="30" y="322" font-family="Arial" font-size="34" font-weight="900" fill="rgba(255,255,255,.92)">${g.title}</text></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+GAMES.forEach(g=>{ g.fallback=thumbURI(g); g.cover=g.thumbnail; });
+
+/* ---------- Storage ---------- */
+const store={
+  get(k,d){ try{const v=localStorage.getItem('aaam_'+k);return v?JSON.parse(v):d;}catch(e){return d;} },
+  set(k,v){ try{localStorage.setItem('aaam_'+k,JSON.stringify(v));}catch(e){} }
+};
+/* ---------- مشترك: أدوات مساعدة ---------- */
+const bySlug=s=>GAMES.find(g=>g.slug===s);
+const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||'عام';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+window.AAAM={GAMES,CATEGORIES,bySlug,catName,esc,store};
+</script>
+<script>
+'use strict';
+/* =====================================================
+   AAM — Application Core
+   ===================================================== */
+
+const SITE = { name:'AAM', description:'منصة الألعاب العربية', accent:'#7c5cff' };
+
+let favs=new Set(store.get('favorites',[]));
+let recent=store.get('recent',[]);
+function toggleFav(slug){
+  if(favs.has(slug)){favs.delete(slug);toast('تمت إزالة اللعبة من المفضلة','info');}
+  else{favs.add(slug);toast('تمت إضافة اللعبة إلى المفضلة','success');}
+  store.set('favorites',[...favs]);
+  document.querySelectorAll(`[data-fav="${slug}"]`).forEach(b=>{
+    b.classList.toggle('active',favs.has(slug));
+    b.setAttribute('aria-pressed',favs.has(slug));
+  });
+  const c=document.querySelector('#favCount'); if(c) c.textContent=favs.size;
+}
+function addRecent(slug){
+  recent=[slug,...recent.filter(s=>s!==slug)].slice(0,12);
+  store.set('recent',recent);
+}
+
+/* ---------- Helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function toast(msg,type='success'){
+  const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260);},2800);
+}
+const ICONS={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  fire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-1.8-5-3-7-1 1.5-2 2-3 2 .5-3-1-6.5-4-8 .3 4-4 6-4 11C5 19.2 7.6 22 12 22z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14.5c2.3.3 3.8 1.6 4.4 4"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5h.01"/></svg>',
+  chevL:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="14 6 8 12 14 18"/></svg>',
+  chevR:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="10 6 16 12 10 18"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>',
+  gamepad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h4M8 10v4M15 11h.01M17.5 13h.01"/><path d="M7 6h10a5 5 0 0 1 5 6c-.4 3-1.5 5-3.2 5-1.2 0-1.8-.7-2.8-2H8c-1 1.3-1.6 2-2.8 2C3.5 17 2.4 15 2 12a5 5 0 0 1 5-6z"/></svg>',
+};
+
+/* ---------- Sidebar ---------- */
+function buildSidebar(active){
+  const groups=[
+    {label:'القائمة الرئيسية', items:[
+      {href:'#/', icon:'home', label:'الرئيسية', key:'home'},
+      {href:'#/new', icon:'clock', label:'الجديدة', key:'new'},
+      {href:'#/trending', icon:'fire', label:'الرائجة', key:'trending'},
+      {href:'#/featured', icon:'star', label:'المختارة', key:'featured'},
+    ]},
+    {label:'التصنيفات', items:CATEGORIES.map(c=>({href:'#/category/'+c.id, icon:'gamepad', label:c.name, key:'cat:'+c.id}))},
+    {label:'حسابك', items:[
+      {href:'#/favorites', icon:'heart', label:'المفضلة', key:'favorites'},
+      {href:'#/recent', icon:'history', label:'آخر ما لعبت', key:'recent'},
+    ]},
+    {label:'المنصة', items:[
+      {href:'#/submit-game', icon:'send', label:'أرسل لعبتك', key:'submit'},
+      {href:'#/about', icon:'info', label:'عن المنصة', key:'about'},
+      {href:'#/contact', icon:'mail', label:'تواصل معنا', key:'contact'},
+    ]},
+  ];
+  $('#sideNav').innerHTML=groups.map(g=>`
+    <div class="side-label">${g.label}</div>
+    ${g.items.map(i=>`<a class="side-link ${active===i.key?'active':''}" href="${i.href}" title="${esc(i.label)}">${ICONS[i.icon]}<span>${esc(i.label)}</span></a>`).join('')}
+    <div class="side-divider"></div>`).join('');
+}
+
+/* ---------- Card / Carousel / Grid components ---------- */
+function badgeFor(g){
+  if(g.addedAt>='2026-09-08') return '<span class="card-badge badge-new">جديدة</span>';
+  if(g.trending) return '<span class="card-badge badge-hot">رائجة</span>';
+  if(g.featured) return '<span class="card-badge badge-feat">مميزة</span>';
+  return '';
+}
+function gameCard(g){
+  return `
+  <article class="card" data-slug="${g.slug}" tabindex="0" role="link" aria-label="${esc(g.title)}">
+    <div class="card-thumb">
+      <img src="${g.thumbnail}" data-fb="${g.fallback}" alt="صورة لعبة ${esc(g.title)}" loading="lazy" width="480" height="360">
+      ${badgeFor(g)}
+      <button class="fav-btn ${favs.has(g.slug)?'active':''}" data-fav="${g.slug}" aria-pressed="${favs.has(g.slug)}" aria-label="إضافة ${esc(g.title)} إلى المفضلة" title="المفضلة">${ICONS.heart}</button>
+      <div class="card-overlay"><span class="play-fab" aria-hidden="true">${ICONS.play}</span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${esc(g.title)}</div>
+      <div class="card-meta"><span class="cat">${esc(catName(g.category))}</span><span class="dot"></span><span>${g.tags.slice(0,2).map(esc).join(' · ')}</span></div>
+    </div>
+  </article>`;
+}
+function gameGrid(list){ return `<div class="grid">${list.map(gameCard).join('')}</div>`; }
+function carousel(list){
+  const id='car'+Math.random().toString(36).slice(2,8);
+  return `
+  <div class="carousel" id="${id}">
+    <div class="car-nav">
+      <button class="car-arrow" data-dir="-1" aria-label="السابق">${ICONS.chevR}</button>
+      <button class="car-arrow" data-dir="1" aria-label="التالي">${ICONS.chevL}</button>
+    </div>
+    <div class="car-track">${list.map(gameCard).join('')}</div>
+  </div>`;
+}
+function initCarousels(){
+  $$('.carousel').forEach(car=>{
+    const track=$('.car-track',car);
+    const arrows=$$('.car-arrow',car);
+    const upd=()=>{
+      const max=track.scrollWidth-track.clientWidth-4;
+      arrows[0].disabled=track.scrollLeft<=2;
+      arrows[1].disabled=track.scrollLeft>=max;
+    };
+    arrows.forEach(b=>b.addEventListener('click',()=>{
+      track.scrollBy({left:(+b.dataset.dir)*track.clientWidth*0.8,behavior:'smooth'});
+    }));
+    track.addEventListener('scroll',upd,{passive:true}); upd();
+    setTimeout(upd,300);
+  });
+}
+/* حوض التسخين: حتى 3 إطارات خفية تُحمّل الألعاب مسبقًا — عند الضغط تنتقل اللعبة فورًا بدون انتظار */
+const WARM_POOL=[];
+function warmGame(slug){
+  const g=bySlug(slug); if(!g)return;
+  if(WARM_POOL.some(f=>f.__slug===slug))return;
+  try{
+    const f=document.createElement('iframe');
+    f.style.display='none';f.setAttribute('aria-hidden','true');f.__slug=slug;
+    f.src=g.gameUrl;
+    document.body.appendChild(f);
+    WARM_POOL.push(f);
+    if(WARM_POOL.length>3){const old=WARM_POOL.shift();try{old.remove();}catch(e){}}
+  }catch(e){}
+}
+function bindCards(root=document){
+  $$('.card',root).forEach(c=>{
+    const go=()=>{location.hash='#/game/'+encodeURIComponent(c.dataset.slug);};
+    c.addEventListener('pointerenter',()=>warmGame(c.dataset.slug));
+    c.addEventListener('touchstart',()=>warmGame(c.dataset.slug),{passive:true});
+    c.addEventListener('click',e=>{
+      if(e.target.closest('.fav-btn'))return;
+      go();
+    });
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  $$('.fav-btn',root).forEach(b=>{
+    if(b.dataset.favBound)return; b.dataset.favBound='1'; /* منع الربط المزدوج */
+    b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();toggleFav(b.dataset.fav);});
+  });
+  $$('img[data-fb]',root).forEach(im=>{im.onerror=()=>{im.onerror=null;im.src=im.dataset.fb;};});
+}
+
+/* ---------- Section ---------- */
+function section(title,icon,inner,viewAllHref,sub=''){
+  return `<section class="section">
+    <div class="section-head">
+      <h2 class="section-title">${icon?ICONS[icon]:''}${esc(title)} ${sub?`<span class="section-sub">${esc(sub)}</span>`:''}</h2>
+      ${viewAllHref?`<a class="view-all" href="${viewAllHref}">عرض الكل ${ICONS.chevL}</a>`:''}
+    </div>${inner}
+  </section>`;
+}
+
+/* ---------- Pages ---------- */
+function pageHome(){
+  const featured=GAMES.filter(g=>g.featured);
+  const trending=GAMES.filter(g=>g.trending);
+  const priority=PRIORITY_SLUGS.map(bySlug).filter(Boolean);
+  const news=[...GAMES].sort((a,b)=>b.addedAt.localeCompare(a.addedAt));
+  const cont=recent.map(bySlug).filter(Boolean).slice(0,6);
+  const heroList=priority.length?priority.slice(0,8):featured.slice(0,3);
+  const hero=heroList[0];
+  setTimeout(()=>initHero(heroList),0);
+  return `
+  <div class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"><img src="${hero.cover}" data-fb="${hero.fallback}" onerror="this.onerror=null;this.src=this.dataset.fb" alt="" fetchpriority="high"></div>
+    <div class="hero-body">
+      <span class="hero-badge">${ICONS.star} لعبة مميزة — ${esc(catName(hero.category))}</span>
+      <h1 class="hero-title" id="heroTitle">${esc(hero.title)}</h1>
+      <p class="hero-desc" id="heroDesc">${esc(hero.desc)}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#/game/${hero.slug}">${ICONS.play} العب الآن</a>
+        <button class="btn btn-secondary" data-fav="${hero.slug}">${ICONS.heart} المفضلة</button>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots">${heroList.map((_,i)=>`<button class="${i===0?'on':''}" aria-label="شريحة ${i+1}"></button>`).join('')}</div>
+  </div>
+  ${section('الأكثر لعبًا','trophy',carousel(heroList),'#/trending','أكثر الألعاب التي يفتحها الزوار الآن')}
+  ${cont.length?section('أكمل اللعب','history',carousel(cont),'#/recent'):''}
+  ${section('الرائجة الآن','fire',carousel(trending),'#/trending')}
+  ${section('وصل حديثًا','clock',carousel(news.slice(0,8)),'#/new')}
+  ${section('تصنيفات المنصة','grid',`<div class="cat-tiles">${CATEGORIES.map(c=>{
+      const n=GAMES.filter(g=>g.category===c.id).length;
+      return `<a class="cat-tile" href="#/category/${c.id}">
+        <span class="ic" style="background:hsl(${c.hue},60%,18%);color:hsl(${c.hue},80%,65%)">${ICONS.gamepad}</span>
+        <span><span class="n">${esc(c.name)}</span><br><span class="c">${n} ${n===1?'لعبة':'ألعاب'}</span></span></a>`;
+    }).join('')}</div>`,'#/')}
+  ${section('جميع الألعاب','grid',gameGrid(GAMES),'#/')}
+  `;
+}
+let heroTimer=null, heroIdx=0;
+function initHero(list){
+  clearInterval(heroTimer);
+  if(!list.length||!$('#heroBg')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  heroIdx=0;
+  try{warmGame(list[0].slug);$('#hero').addEventListener('pointerenter',()=>warmGame(list[heroIdx].slug));}catch(e){}
+  const bg=$('#heroBg'),t=$('#heroTitle'),d=$('#heroDesc'),dots=$$('#heroDots button');
+  heroTimer=setInterval(()=>{
+    heroIdx=(heroIdx+1)%list.length;
+    const g=list[heroIdx];
+    bg.style.opacity=0;
+    setTimeout(()=>{bg.innerHTML=`<img src="${g.cover}" data-fb="${g.fallback}" onerror="this.onerror=null;this.src=this.dataset.fb" alt="">`;bg.style.opacity=1;},350);
+    t.textContent=g.title;d.textContent=g.desc;
+    dots.forEach((b,i)=>b.classList.toggle('on',i===heroIdx));
+  },6000);
+  dots.forEach((b,i)=>b.addEventListener('click',()=>{
+    clearInterval(heroTimer);heroIdx=i;const g=list[i];
+    bg.style.opacity=0;setTimeout(()=>{bg.innerHTML=`<img src="${g.cover}" data-fb="${g.fallback}" onerror="this.onerror=null;this.src=this.dataset.fb" alt="">`;bg.style.opacity=1;},200);
+    t.textContent=g.title;d.textContent=g.desc;
+    dots.forEach((x,j)=>x.classList.toggle('on',j===i));
+    initHero(list);
+  }));
+}
+
+function pageList(title,icon,list,desc,viewAll=null){
+  return `
+  <div class="page-head">
+    <h1 class="page-title">${icon?ICONS[icon]:''} ${esc(title)}</h1>
+    ${desc?`<p class="page-desc">${esc(desc)}</p>`:''}
+  </div>
+  ${list.length?gameGrid(list):emptyState('لا توجد ألعاب هنا بعد','استكشف الألعاب وابدأ اللعب الآن','#/','استكشف الألعاب')}`;
+}
+function emptyState(h,p,href,btn){
+  return `<div class="empty"><div class="big">🎮</div><h3>${esc(h)}</h3><p>${esc(p)}</p><a class="btn btn-primary" href="${href}">${esc(btn)}</a></div>`;
+}
+
+function pageCategory(slug){
+  const c=CATEGORIES.find(x=>x.id===slug);
+  if(!c) return page404();
+  const list=GAMES.filter(g=>g.category===slug);
+  return `
+  <div class="page-head">
+    <nav class="crumbs"><a href="#/">الرئيسية</a> ${ICONS.chevL} <span>${esc(c.name)}</span></nav>
+    <h1 class="page-title">ألعاب ${esc(c.name)}</h1>
+    <p class="page-desc">${esc(c.desc)}</p>
+  </div>
+  <div class="toolbar"><span class="count">${list.length} ${list.length===1?'لعبة':'ألعاب'}</span></div>
+  ${list.length?gameGrid(list):emptyState('لا توجد ألعاب في هذا التصنيف بعد','جرّب تصنيفًا آخر','#/','العودة للرئيسية')}`;
+}
+
+function pageSearch(q){
+  const query=(q||'').trim();
+  const res=query?GAMES.filter(g=>
+    g.title.includes(query)||g.tags.some(t=>t.includes(query))||catName(g.category).includes(query)
+  ):[];
+  return `
+  <div class="page-head">
+    <h1 class="page-title">نتائج البحث عن «${esc(query)}»</h1>
+  </div>
+  <div class="toolbar"><span class="count">${res.length} ${res.length===1?'نتيجة':'نتائج'}</span></div>
+  ${query?(res.length?gameGrid(res):emptyState('لم نجد ألعابًا مطابقة','جرّب كلمات أخرى، أو تصفح التصنيفات','#/','استكشف الألعاب'))
+    :emptyState('اكتب كلمة بحث','ابحث باسم اللعبة أو التصنيف','#/','العودة للرئيسية')}`;
+}
+
+/* ---------- INLINE GAMES (AAM Originals) ---------- */
+let cleanupFns=[];
+function onCleanup(fn){cleanupFns.push(fn);}
+function runCleanup(){cleanupFns.forEach(f=>{try{f()}catch(e){}});cleanupFns=[];}
+
+
+/* ---------- Legal / Static pages ---------- */
+function pageAbout(){
+  return `<div class="page-head"><h1 class="page-title">${ICONS.info} عن منصة AAM</h1></div>
+  <div class="legal">
+    <p>AAM منصة ألعاب عربية حديثة تهدف إلى تقديم تجربة اكتشاف ولعب استثنائية باللغة العربية وبتصميم داكن أنيق يراعي الأداء والسرعة.</p>
+    <h2>ماذا نقدم؟</h2>
+    <ul>
+      <li>ألعاب HTML5 حقيقية مشهورة تُشغَّل مباشرة داخل المنصة في نفس الصفحة.</li>
+      <li>ألعاب HTML5 حقيقية من منصة MadKid Games بتراخيص توزيع رسمية مع ذكر المصدر في صفحة كل لعبة.</li>
+      <li>تصنيفات منظمة، بحث فوري، مفضلة، وسجل لعب محلي على جهازك.</li>
+    </ul>
+    <h2>مبدأ الحقوق</h2>
+    <p>لا ننشر أي لعبة خارجية إلا بعد توثيق مصدرها الرسمي وترخيص توزيعها. ننشر فقط الألعاب التي تسمح بالتشغيل داخل المنصة بتراخيصها الموثقة. إن كان لديك ملاحظة حول أي محتوى، استخدم صفحة <a href="#/report" style="color:var(--accent)">الإبلاغ عن مشكلة</a>.</p>
+  </div>`;
+}
+function pageLegal(kind){
+  const pages={
+    privacy:{t:'سياسة الخصوصية',b:`<p>نحترم خصوصيتك. لا تجمع AAM أي بيانات شخصية لتصفح المنصة.</p>
+      <h2>ما الذي نخزنه؟</h2>
+      <ul><li>المفضلة وسجل اللعب — تُحفظ محليًا على جهازك فقط (LocalStorage) ولا تُرسل إلى أي خادم.</li><li>تفضيلات العرض مثل حالة القائمة الجانبية.</li></ul>
+      <h2>الألعاب الخارجية</h2>
+      <p>الألعاب المضمنة عبر iframe تعمل على مواقع مطوريها وقد تخضع لسياسات الخصوصية الخاصة بهم. ننصحك بمراجعة سياساتهم.</p>
+      <h2>التواصل</h2>
+      <p>عند استخدام نموذج التواصل أو الإبلاغ، تُستخدم بياناتك للرد على طلبك فقط ولا تُباع أو تُشارك.</p>
+      <p style="color:var(--text-3);font-size:13px">هذه الصفحة توضيحية وليست استشارة قانونية.</p>`},
+    terms:{t:'شروط الاستخدام',b:`<p>باستخدامك AAM فأنت توافق على الشروط التالية.</p>
+      <h2>الاستخدام المقبول</h2>
+      <ul><li>المنصة مقدمة للتسلية الشخصية.</li><li>يُمنع إساءة استخدام نماذج الإرسال أو الإبلاغ.</li><li>يُمنع محاولة تعطيل المنصة أو التحايل على أنظمة الحماية.</li></ul>
+      <h2>الملكية الفكرية</h2>
+      <p>الألعاب الأصلية والهوية البصرية لـ AAM ملك للمنصة. الألعاب الخارجية ملك لمطوريها ومنشورة بموجب تراخيصها الموثقة في صفحة كل لعبة.</p>
+      <h2>إخلاء مسؤولية</h2>
+      <p>تُقدَّم المنصة "كما هي". نعمل على توثيق حقوق المحتوى بدقة، لكن لا يمكن ضمان خلو أي نظام من الأخطاء بشكل مطلق — لذلك نوفر قناة إبلاغ سريعة لمعالجة أي ملاحظة.</p>`},
+    copyright:{t:'سياسة حقوق المحتوى',b:`<p>تلتزم AAM بمنهج محافظ وواضح بشأن حقوق المحتوى.</p>
+      <h2>قواعد النشر</h2>
+      <ul><li>لا ننشر لعبة خارجية دون مصدر رسمي موثق.</li><li>لا ننشر دون ترخيص مؤكد من المصدر الرسمي (لا نفترض ولا نخمّن).</li><li>لا نضمّن لعبة إلا إذا كان تضمينها مسموحًا بها، وإلا نوجّهك لموقع المطور.</li><li>لا ننشر ألعابًا مقرصنة أو معدلة دون إذن.</li></ul>
+      <h2>النسبة والإسناد</h2>
+      <p>عندما يتطلب الترخيص ذكر المصدر، نعرضه بوضوح في صفحة اللعبة مع رابط الترخيص والمطور وتاريخ التحقق.</p>
+      <h2>الإبلاغ والإزالة</h2>
+      <p>إذا كنت صاحب حقوق ولديك ملاحظة على أي محتوى، أبلغنا عبر صفحة <a href="#/report" style="color:var(--accent)">الإبلاغ</a> مع ذكر اللعبة والمشكلة، وسنراجع المحتوى فورًا وقد نعطّله أو نزيله حتى انتهاء المراجعة.</p>`},
+  };
+  const p=pages[kind];
+  return `<div class="page-head"><h1 class="page-title">${p.t}</h1></div><div class="legal">${p.b}</div>`;
+}
+
+function formPage(title,desc,fieldsHTML,submitLabel,note,onSubmit){
+  setTimeout(()=>{
+    const form=$('#mainForm'); if(!form)return;
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      let ok=true;
+      $$('.field',form).forEach(f=>{
+        const inp=$('input,select,textarea',f);
+        const req=inp.hasAttribute('required');
+        let valid=!req||inp.value.trim().length>0;
+        if(valid&&inp.type==='email')valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+        f.classList.toggle('invalid',!valid);
+        if(!valid)ok=false;
+      });
+      if(!ok)return;
+      const btn=$('button[type=submit]',form);
+      btn.disabled=true;btn.innerHTML='<span class="spin"></span> جاري الإرسال...';
+      setTimeout(()=>{
+        btn.disabled=false;btn.textContent=submitLabel;
+        form.reset();$$('.field',form).forEach(f=>f.classList.remove('invalid'));
+        onSubmit();
+      },900);
+    });
+    $$('.field input,.field select,.field textarea',form).forEach(i=>i.addEventListener('input',()=>i.closest('.field').classList.remove('invalid')));
+  },0);
+  return `<div class="page-head"><h1 class="page-title">${title}</h1><p class="page-desc">${desc}</p></div>
+  <form class="form-card" id="mainForm" novalidate>${fieldsHTML}
+    <button class="btn btn-primary" type="submit" style="width:100%;margin-top:6px">${submitLabel}</button>
+    ${note?`<p class="form-note">${note}</p>`:''}
+  </form>`;
+}
+const F=(label,inner)=>`<div class="field"><label>${label}</label>${inner}<div class="err">هذا الحقل مطلوب بصيغة صحيحة</div></div>`;
+const input=(type,ph,name,req=true)=>`<input type="${type}" placeholder="${ph}" name="${name}" ${req?'required':''}>`;
+
+function pageContact(){
+  return formPage('تواصل معنا','يسعدنا سماع رأيك واستفساراتك. نرد عادة خلال 48 ساعة.',
+    F('الاسم',input('text','اسمك الكامل','name'))+
+    F('البريد الإلكتروني',input('email','example@mail.com','email'))+
+    F('الموضوع',`<select name="subject" required><option value="">اختر الموضوع...</option><option>استفسار عام</option><option>ملاحظة تقنية</option><option>حقوق محتوى</option><option>اقتراح</option><option>أخرى</option></select>`)+
+    F('الرسالة',`<textarea name="msg" placeholder="اكتب رسالتك هنا..." required></textarea>`),
+    'إرسال الرسالة','بإرسالك توافق على التواصل معك بخصوص طلبك فقط.',
+    ()=>toast('تم إرسال رسالتك بنجاح — سنعاود التواصل قريبًا','success'));
+}
+function pageSubmit(){
+  return formPage('أرسل لعبتك','هل طوّرت لعبة وتريد نشرها على AAM؟ املأ النموذج وسيراجعها فريقنا. لا تُنشر أي لعبة تلقائيًا.',
+    F('اسم اللعبة',input('text','اسم اللعبة','gname'))+
+    F('اسم المطور / الاستوديو',input('text','مطور اللعبة','dev'))+
+    F('رابط اللعبة',input('url','https://...','gurl'))+
+    F('رابط المصدر (مستودع الكود)',input('url','https://github.com/...','src'))+
+    F('الترخيص',`<select name="lic" required><option value="">اختر الترخيص...</option><option>MIT</option><option>GPL</option><option>CC0 / ملك عام</option><option>Apache 2.0</option><option>ترخيص مخصص (موثق)</option></select>`)+
+    F('رابط الترخيص',input('url','https://.../LICENSE','licurl'))+
+    F('التصنيف',`<select name="cat" required><option value="">اختر التصنيف...</option>${CATEGORIES.map(c=>`<option>${c.name}</option>`).join('')}</select>`)+
+    F('وصف قصير',`<textarea name="desc" placeholder="عرّفنا بلعبتك..." required></textarea>`)+
+    F('بريدك الإلكتروني',input('email','example@mail.com','email'))+
+    `<div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:500;font-size:13.5px"><input type="checkbox" required style="width:auto"> أؤكد أنني أملك حقوق هذه اللعبة أو أن ترخيصها يسمح بإعادة النشر والتضمين</label></div>`,
+    'إرسال اللعبة للمراجعة','جميع الإرسالات تخضع للمراجعة اليدوية قبل النشر.',
+    ()=>toast('استلمنا طلبك — ستصلك النتيجة بعد المراجعة','info'));
+}
+function pageReport(){
+  return formPage('الإبلاغ عن مشكلة','ساعدنا في الحفاظ على منصة نظيفة وموثوقة.',
+    F('اللعبة (إن وجدت)',`<select name="game"><option value="">— عام —</option>${GAMES.map(g=>`<option>${g.title}</option>`).join('')}</select>`,)+
+    F('نوع المشكلة',`<select name="reason" required><option value="">اختر نوع المشكلة...</option><option>مشكلة تقنية في اللعبة</option><option>اللعبة لا تعمل / غير متاحة</option><option>معلومات خاطئة</option><option>قلق بشأن حقوق النشر</option><option>أخرى</option></select>`)+
+    F('وصف المشكلة',`<textarea name="msg" placeholder="اشرح المشكلة بالتفصيل..." required></textarea>`)+
+    F('بريدك الإلكتروني (اختياري)',input('email','example@mail.com','email',false)),
+    'إرسال البلاغ','سيتم مراجعة البلاغ ومعالجته — المحتوى المخالف يُعطَّل فورًا.',
+    ()=>toast('تم استلام بلاغك — شكرًا لمساعدتنا','success'));
+}
+function pageFavorites(){
+  const list=[...favs].map(bySlug).filter(Boolean);
+  return `<div class="page-head"><h1 class="page-title">${ICONS.heart} المفضلة <span class="section-sub" id="favCount">${favs.size}</span></h1></div>
+  ${list.length?gameGrid(list):emptyState('مفضلتك فارغة','اضغط على رمز القلب في أي لعبة لإضافتها هنا','#/','استكشف الألعاب')}`;
+}
+function pageRecent(){
+  const list=recent.map(bySlug).filter(Boolean);
+  return `<div class="page-head"><h1 class="page-title">${ICONS.history} آخر ما لعبت</h1></div>
+  ${list.length?gameGrid(list):emptyState('لم تلعب أي لعبة بعد','ابدأ الآن وستظهر ألعابك هنا تلقائيًا','#/','استكشف الألعاب')}`;
+}
+function page404(){
+  return `<div class="e404">
+    <div class="code">404</div>
+    <h2>يبدو أن هذه اللعبة خرجت من الخريطة!</h2>
+    <p>الصفحة التي تبحث عنها غير موجودة أو ربما نُقلت.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#/">العودة للرئيسية</a>
+      <a class="btn btn-secondary" href="#/trending">استكشف الألعاب</a>
+    </div></div>`;
+}
+
+/* ---------- Modal ---------- */
+function openModal(html){
+  $('#modalBox').innerHTML=html;
+  $('#modalBd').classList.add('open');
+  document.body.classList.add('locked');
+  const c=$('#modalClose'); if(c)c.onclick=closeModal;
+}
+function closeModal(){$('#modalBd').classList.remove('open');document.body.classList.remove('locked');}
+$('#modalBd').addEventListener('click',e=>{if(e.target.id==='modalBd')closeModal();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeDrawer();hideSearchDrop();}
+});
+
+
+/* ---------- GAME PAGE (صفحة اللعبة — مدمجة داخليًا بكل تفاصيلها) ---------- */
+function initGamePage(g){
+  const frame=$('#gameFrame'), note=$('#loadNote'), wrap=$('#playerWrap');
+  if(!frame) return;
+  const fillEl=()=>$('#loadFill'), pctEl=()=>$('#loadPct'), txtEl=()=>$('#loadTxt');
+  let pct=0, loaded=false, progTimer=null, slowTimer=null;
+  const setPct=p=>{pct=p;const f=fillEl(),e=pctEl();if(f)f.style.width=p+'%';if(e)e.textContent=Math.round(p)+'%';};
+  const stopProgress=()=>{if(progTimer){clearInterval(progTimer);progTimer=null;}};
+  const startProgress=()=>{
+    stopProgress(); setPct(0);
+    progTimer=setInterval(()=>{ if(loaded) return; setPct(Math.min(90, pct + (92-pct)*0.07 + 0.5)); },110);
+  };
+  const hideNote=()=>{
+    if(loaded) return; loaded=true; stopProgress(); setPct(100);
+    setTimeout(()=>{note.style.opacity='0';},250);
+    setTimeout(()=>{note.style.display='none';},650);
+  };
+  const showSlow=()=>{
+    const t=txtEl(); if(t) t.innerHTML='الاتصال بطيء — اللعبة ما زالت تُحمَّل...';
+    const retry=document.createElement('button');
+    retry.className='btn btn-secondary'; retry.id='retryBtn'; retry.style.marginTop='12px';
+    retry.textContent='إعادة المحاولة';
+    retry.addEventListener('click',()=>{
+      loaded=false; startProgress();
+      const tt=txtEl(); if(tt) tt.textContent='جاري تحميل اللعبة...';
+      retry.remove();
+      const lf=$('#gameFrame'); lf.src='about:blank';
+      setTimeout(()=>{lf.src=playUrl;},80);
+    });
+    note.querySelector('div').appendChild(retry);
+  };
+  /* روابط MadKid Games تُشغَّل مباشرة داخل نفس الصفحة عبر iframe — لا redirect ولا روابط خارجية. */
+  const playUrl=g.gameUrl;
+  frame.title=g.title;
+  const onLoad=()=>hideNote();
+  startProgress();
+  /* هل اللعبة محمّلة مسبقًا أثناء التمرير فوق البطاقة؟ ننقل الإطار كما هو — تظهر اللعبة فورًا */
+  const warm=WARM_POOL.find(f=>f.__slug===g.slug);
+  if(warm){
+    const wi=WARM_POOL.indexOf(warm); if(wi>-1)WARM_POOL.splice(wi,1);
+    frame.replaceWith(warm);
+    warm.removeAttribute('style'); warm.removeAttribute('aria-hidden');
+    warm.id='gameFrame'; warm.title=g.title;
+    setPct(100);
+    setTimeout(hideNote,400);
+  } else {
+    frame.src=playUrl;   /* اللعبة تُحمَّل مباشرة داخل iframe عبر المصدر الرسمي — داخل نفس الصفحة فقط */
+  }
+  const liveFrame=$('#gameFrame');
+  liveFrame.addEventListener('load',onLoad);
+  /* رسالة التمهّل فقط بعد 90 ثانية كاملة — لا نحكم على اللعبة بالتعطّل بسبب بطء الاتصال */
+  slowTimer=setTimeout(()=>{ if(!loaded && note.style.display!=='none') showSlow(); },90000);
+  /* أزرار التحكم: ملء الشاشة + إعادة التحميل */
+  const fsBtn=$('#fsBtn'), reloadBtn=$('#reloadBtn');
+  const onFs=()=>{if(document.fullscreenElement){document.exitFullscreen();}else if(wrap.requestFullscreen){wrap.requestFullscreen();}};
+  const onReload=()=>{loaded=false;startProgress();liveFrame.src='about:blank';setTimeout(()=>{liveFrame.src=playUrl;},80);};
+  const onFsChange=()=>wrap.classList.toggle('fs',!!document.fullscreenElement);
+  const fsBtnTop=$('#fsBtnTop');
+  if(fsBtn)fsBtn.addEventListener('click',onFs);
+  if(fsBtnTop)fsBtnTop.addEventListener('click',onFs);
+  if(reloadBtn)reloadBtn.addEventListener('click',onReload);
+  document.addEventListener('fullscreenchange',onFsChange);
+  /* تنظيف كامل عند مغادرة الصفحة (يُستدعى من route() عبر runCleanup) */
+  onCleanup(()=>{
+    stopProgress(); if(slowTimer)clearTimeout(slowTimer);
+    liveFrame.removeEventListener('load',onLoad);
+    document.removeEventListener('fullscreenchange',onFsChange);
+    liveFrame.src='about:blank';
+    WARM_POOL.forEach(f=>{try{f.remove();}catch(e){}});WARM_POOL.length=0;
+  });
+}
+function pageGame(slug){
+  const g=bySlug(slug);
+  if(!g) return page404();
+  if(!g.cover) g.cover=g.thumbnail;
+  /* تسجيل اللعبة في سجل اللعب (نفس مفتاح التخزين المستخدم في بقية المنصة) */
+  addRecent(g.slug);
+  const r=g.rights||{};
+  const related=GAMES.filter(x=>x.slug!==g.slug&&(x.category===g.category||x.tags.some(t=>g.tags.includes(t)))).slice(0,6);
+  setTimeout(()=>initGamePage(g),0);
+  return `
+  <nav class="crumbs">
+    <a href="#/">الرئيسية</a> <span>‹</span>
+    <a href="#/category/${g.category}">${esc(catName(g.category))}</a> <span>‹</span>
+    <span>${esc(g.title)}</span>
+  </nav>
+  <div class="game-head">
+    <div>
+      <h1 id="gameTitle">${esc(g.title)}</h1>
+      <div class="card-meta" style="margin-top:6px"><span class="cat">${esc(catName(g.category))}</span><span class="dot"></span><span>${esc(g.tags.join(' · '))}</span></div>
+    </div>
+    <div class="game-actions">
+      <button class="btn btn-ghost" id="backBtn">→ العودة إلى الألعاب</button>
+      <button class="btn btn-secondary" id="fsBtnTop">⛶ ملء الشاشة</button>
+      <button class="btn btn-secondary" id="shareBtn">${ICONS.share} مشاركة</button>
+      <button class="btn btn-danger" id="reportBtn">${ICONS.warn} إبلاغ</button>
+    </div>
+  </div>
+  <!-- مشغّل اللعبة: الرابط يوضع مباشرة في iframe.src — لا redirect ولا روابط خارجية -->
+  <div class="player-wrap" id="playerWrap">
+    <iframe id="gameFrame"
+      title="${esc(g.title)}"
+      fetchpriority="high"
+      width="100%" height="100%"
+      frameborder="0" scrolling="no"
+      referrerpolicy="no-referrer"
+      loading="eager"
+      allowfullscreen
+      allow="fullscreen; autoplay; gamepad; pointer-lock; encrypted-media; picture-in-picture"></iframe>
+    <div class="load-note" id="loadNote">
+    <div style="width:min(320px,80%);text-align:center">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text-2)">
+        <span id="loadTxt">جاري تحميل اللعبة...</span><span id="loadPct" style="color:var(--accent)">0%</span>
+      </div>
+      <div style="height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden">
+        <div id="loadFill" style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#26c6da);transition:width .2s ease"></div>
+      </div>
+    </div>
+  </div>
+    <div class="player-bar">
+      <button class="icon-btn" id="fsBtn" title="ملء الشاشة" aria-label="ملء الشاشة" style="color:#fff">${ICONS.expand}</button>
+      <button class="icon-btn" id="reloadBtn" title="إعادة تحميل اللعبة" aria-label="إعادة تحميل اللعبة" style="color:#fff">&#8635;</button>
+      <span>${esc(g.title)} — AAM</span>
+    </div>
+  </div>
+  <p class="game-desc">${esc(g.desc)}</p>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="k">المطور</div><div class="v">${esc(r.developer||'—')}</div></div>
+    <div class="meta-item"><div class="k">الترخيص</div><div class="v">${esc(r.licenseName||'—')}</div></div>
+    <div class="meta-item"><div class="k">تاريخ الإضافة</div><div class="v">${esc(g.addedAt||'—')}</div></div>
+    <div class="meta-item"><div class="k">مصدر التشغيل</div><div class="v" style="direction:ltr;text-align:end">${esc((r.sourceUrl||g.gameUrl).replace(/^https?:\/\//,''))}</div></div>
+  </div>
+  <div class="rights-box">✅ <b>لعبة حقيقية موثقة:</b> ${esc(r.attributionText||'اللعبة حقيقية وتعمل مباشرة داخل هذه الصفحة.')}${r.verified?' — تم التحقق من المصدر والترخيص بتاريخ '+esc(r.verificationDate)+'.':''}</div>
+  <div class="tag-row">${g.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('')}</div>
+  <h2 class="related-title">🎮 ألعاب مشابهة</h2>
+  <div class="grid">${related.map(gameCard).join('')}</div>`;
+}
+
+/* ---------- Router ---------- */
+function setMeta(title,desc){
+  document.title=title+' — '+SITE.name;
+  const m=document.querySelector('meta[name="description"]'); if(m&&desc)m.setAttribute('content',desc);
+}
+let currentCleanup=null;
+function route(){
+  runCleanup();
+  clearInterval(heroTimer);
+  const hash=location.hash||'#/';
+  const parts=hash.replace(/^#\//,'').split('/');
+  const page=$('#page');
+  
+  let html='', active='home';
+  window.scrollTo({top:0});
+  switch(parts[0]){
+    case 'game': { const gg=bySlug(parts[1]||''); html=gg?pageGame(parts[1]):page404(); setMeta(gg?gg.title:'صفحة غير موجودة', gg?('العب '+gg.title+' مباشرة داخل AAM'):'404'); break; }
+    case '': html=pageHome(); active='home'; setMeta('منصة الألعاب العربية','اكتشف والعب ألعابًا حقيقية على AAM'); break;
+    case 'new': html=pageList('الجديدة','clock',[...GAMES].sort((a,b)=>b.addedAt.localeCompare(a.addedAt)),'آخر الألعاب المضافة للمنصة مرتبة حسب تاريخ الإضافة.'); active='new'; setMeta('الجديدة','أحدث الألعاب على AAM'); break;
+    case 'trending': html=pageList('الرائجة','fire',GAMES.filter(g=>g.trending),'الألعاب الأكثر رواجًا لدى مجتمع المنصة (بيانات تجريبية للعرض).'); active='trending'; setMeta('الرائجة','ألعاب رائجة على AAM'); break;
+    case 'featured': html=pageList('المختارة','star',GAMES.filter(g=>g.featured),'مختارات فريق AAM من أفضل الألعاب على المنصة.'); active='featured'; setMeta('المختارة','ألعاب مختارة بعناية على AAM'); break;
+    case 'multiplayer': html=pageList('تعدد اللاعبين','users',GAMES.filter(g=>g.multiplayer),'لا توجد ألعاب جماعية متاحة حاليًا — ننشر فقط ألعابًا حقيقية مرخصة تسمح بالتشغيل داخل المنصة.'); active='multiplayer'; setMeta('تعدد اللاعبين','ألعاب جماعية على AAM'); break;
+    case 'favorites': html=pageFavorites(); active='favorites'; setMeta('المفضلة','ألعابك المفضلة على AAM'); break;
+    case 'recent': html=pageRecent(); active='recent'; setMeta('آخر ما لعبت','سجل ألعابك على AAM'); break;
+    case 'search': { let q=''; try{q=decodeURIComponent(parts[1]||'')}catch(e){q=parts[1]||''} html=pageSearch(q); setMeta('البحث','ابحث في ألعاب AAM'); break; }
+    case 'category': html=pageCategory(parts[1]); active='cat:'+parts[1]; setMeta(catName(parts[1]),'ألعاب '+catName(parts[1])+' على AAM'); break;
+    case 'about': html=pageAbout(); active='about'; setMeta('عن المنصة','تعرّف على AAM'); break;
+    case 'privacy': html=pageLegal('privacy'); setMeta('سياسة الخصوصية','خصوصيتك على AAM'); break;
+    case 'terms': html=pageLegal('terms'); setMeta('شروط الاستخدام','شروط استخدام AAM'); break;
+    case 'copyright': html=pageLegal('copyright'); setMeta('سياسة حقوق المحتوى','حقوق المحتوى في AAM'); break;
+    case 'contact': html=pageContact(); active='contact'; setMeta('تواصل معنا','تواصل مع فريق AAM'); break;
+    case 'submit-game': html=pageSubmit(); active='submit'; setMeta('أرسل لعبتك','انشر لعبتك على AAM'); break;
+    case 'report': html=pageReport(); setMeta('الإبلاغ عن مشكلة','أبلغ عن مشكلة في AAM'); break;
+    default: html=page404(); setMeta('صفحة غير موجودة','404');
+  }
+  buildSidebar(active);
+  page.innerHTML=html;
+  page.focus({preventScroll:true});
+  bindCards(page);
+  initCarousels();
+  /* page-specific binds */
+  $$('[data-fav]',page).forEach(b=>{
+    if(b.classList.contains('fav-btn')||b.dataset.favBound)return; /* قلب البطاقة مربوط في bindCards */
+    b.dataset.favBound='1';
+    b.addEventListener('click',()=>{
+      toggleFav(b.dataset.fav);
+      const txt=b.querySelector('[data-favtxt]'); if(txt)txt.textContent=favs.has(b.dataset.fav)?'في المفضلة':'المفضلة';
+    });
+  });
+  const bb=$('#backBtn',page);
+  if(bb)bb.onclick=()=>{if(history.length>1)history.back();else location.hash='#/';};
+  const sh=$('#shareBtn',page);
+  if(sh)sh.onclick=async()=>{
+    const url=location.href;
+    if(navigator.share){try{await navigator.share({title:document.title,url});}catch(e){}}
+    else{try{await navigator.clipboard.writeText(url);toast('تم نسخ رابط اللعبة','success');}catch(e){toast('تعذر النسخ','error');}}
+  };
+  const rp=$('#reportBtn',page);
+  if(rp)rp.onclick=()=>{
+    const g=bySlug(parts[1]);
+    openModal(`<div class="modal-head"><h3>الإبلاغ عن «${esc(g.title)}»</h3><button class="icon-btn" id="modalClose" aria-label="إغلاق">✕</button></div>
+      <form id="repForm">
+      <div class="field"><label>نوع المشكلة</label><select required id="repReason"><option value="">اختر...</option><option>مشكلة تقنية في اللعبة</option><option>اللعبة لا تعمل</option><option>معلومات خاطئة</option><option>قلق بشأن حقوق النشر</option><option>أخرى</option></select><div class="err">مطلوب</div></div>
+      <div class="field"><label>وصف المشكلة</label><textarea required id="repMsg" placeholder="اشرح المشكلة..."></textarea><div class="err">مطلوب</div></div>
+      <button class="btn btn-danger" type="submit" style="width:100%">إرسال البلاغ</button></form>`);
+    $('#repForm').onsubmit=e=>{e.preventDefault();
+      if(!$('#repReason').value||!$('#repMsg').value.trim())return;
+      closeModal();toast('تم استلام بلاغك — شكرًا لمساعدتنا','success');};
+  };
+  closeDrawer();
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Search ---------- */
+const sInput=$('#searchInput'),sDrop=$('#searchDrop');
+let sSel=-1,sItems=[];
+function hideSearchDrop(){sDrop.classList.remove('open');sInput.setAttribute('aria-expanded','false');sSel=-1;}
+function doSearch(q){
+  q=q.trim();
+  if(q.length<2){hideSearchDrop();return;}
+  sItems=GAMES.filter(g=>g.title.includes(q)||g.tags.some(t=>t.includes(q))||catName(g.category).includes(q)).slice(0,6);
+  sSel=-1;
+  sDrop.innerHTML=sItems.length
+    ? sItems.map((g,i)=>`<div class="sd-item" data-i="${i}" role="option"><img src="${g.thumbnail}" data-fb="${g.fallback}" alt="" width="44" height="44"><div><div class="t">${esc(g.title)}</div><div class="c">${esc(catName(g.category))} · ${esc(g.rights.developer)}</div></div></div>`).join('')
+    : `<div class="sd-empty">لم نجد ألعابًا مطابقة<br><span style="font-size:12px">جرّب: ${CATEGORIES.slice(0,4).map(c=>`<a href="#/category/${c.id}" style="color:var(--accent);font-weight:700">${c.name}</a>`).join(' · ')}</span></div>`;
+  sDrop.classList.add('open');sInput.setAttribute('aria-expanded','true');
+  $$('img[data-fb]',sDrop).forEach(im=>{im.onerror=()=>{im.onerror=null;im.src=im.dataset.fb;};});
+  $$('.sd-item',sDrop).forEach(el=>el.addEventListener('mousedown',e=>{e.preventDefault();location.hash='#/game/'+encodeURIComponent(sItems[+el.dataset.i].slug);hideSearchDrop();sInput.blur();}));
+}
+sInput.addEventListener('input',()=>doSearch(sInput.value));
+sInput.addEventListener('keydown',e=>{
+  if(!sDrop.classList.contains('open'))return;
+  const items=$$('.sd-item',sDrop);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    sSel=e.key==='ArrowDown'?(sSel+1)%items.length:(sSel-1+items.length)%items.length;
+    items.forEach((el,i)=>el.classList.toggle('sel',i===sSel));
+  }else if(e.key==='Enter'){
+    e.preventDefault();
+    if(sSel>=0&&sItems[sSel]){location.hash='#/game/'+sItems[sSel].slug;hideSearchDrop();sInput.blur();}
+    else{location.hash='#/search/'+encodeURIComponent(sInput.value.trim());hideSearchDrop();sInput.blur();}
+  }else if(e.key==='Escape'){hideSearchDrop();}
+});
+sInput.addEventListener('blur',()=>setTimeout(hideSearchDrop,150));
+
+/* ---------- Drawer / Sidebar ---------- */
+const sidebar=$('#sidebar'),backdrop=$('#backdrop');
+function openDrawer(){sidebar.classList.add('open');backdrop.classList.add('show');document.body.classList.add('locked');}
+function closeDrawer(){sidebar.classList.remove('open');backdrop.classList.remove('show');document.body.classList.remove('locked');}
+$('#menuBtn').addEventListener('click',openDrawer);
+$('#drawerClose').addEventListener('click',closeDrawer);
+backdrop.addEventListener('click',closeDrawer);
+$('#collapseBtn').addEventListener('click',()=>{
+  if(innerWidth<=900)return;
+  sidebar.classList.toggle('collapsed');
+  store.set('sb_collapsed',sidebar.classList.contains('collapsed'));
+});
+if(store.get('sb_collapsed',false)&&innerWidth>900)sidebar.classList.add('collapsed');
+
+/* ---------- Notifications ---------- */
+const notifDrop=$('#notifDrop');
+$('#notifBtn').addEventListener('click',e=>{
+  e.stopPropagation();
+  notifDrop.classList.toggle('open');
+  hideSearchDrop();
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#notifDrop')&&!e.target.closest('#notifBtn'))notifDrop.classList.remove('open');
+});
+$('#favBtn').addEventListener('click',()=>location.hash='#/favorites');
+
+/* ---------- Boot ---------- */
+route();
+/* تسخين فوري لألعاب الأولوية — تفتح مباشرة عند الضغط على "العب الآن" */
+addEventListener('load',()=>{PRIORITY_SLUGS.slice(0,3).forEach((s,i)=>setTimeout(()=>warmGame(s),400+i*1500));});
+</script>
+</body>
+</html>
